@@ -149,12 +149,12 @@
   </section>
 
   <section class="nav-semana">
-    <button id="btnAnterior" aria-label="Semana anterior">‹</button>
+    <button id="btnAnterior" aria-label="Dias anteriores">‹</button>
     <div class="meio">
       <strong id="tituloSemana"></strong>
       <small id="resumoSemana"></small>
     </div>
-    <button id="btnProxima" aria-label="Próxima semana">›</button>
+    <button id="btnProxima" aria-label="Próximos dias">›</button>
   </section>
 
   <div class="filtros">
@@ -206,7 +206,7 @@ const DIA_TODO = { id: "dia", nome: "Dia inteiro", icone: "📅" };
 
 let slots = {};
 let cuidados = { texto: "", em: 0 };
-let semanaInicio = inicioDaSemana(new Date());
+let vista = 0; // 0 = de hoje em diante; negativo = semanas anteriores; positivo = próximas semanas
 let slotAberto = null;
 const api = {};
 
@@ -222,6 +222,31 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const nomeDia = d => cap(d.toLocaleDateString("pt-BR", { weekday: "long" }));
 const diaMes = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
 const hojeChave = () => chaveData(new Date());
+const hojeData = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+
+/* 0 -> de hoje até domingo (no domingo: domingo + 3 próximos dias)
+   -1 -> semana atual completa | -2... semanas anteriores | 1, 2... próximas semanas */
+function diasVisiveis() {
+  const hoje = hojeData();
+  const seg = inicioDaSemana(hoje);
+  const lista = [];
+  if (vista === 0) {
+    const ehDomingo = hoje.getDay() === 0;
+    const fim = ehDomingo ? somaDias(hoje, 3) : somaDias(seg, 6);
+    for (let d = hoje; d <= fim; d = somaDias(d, 1)) lista.push(d);
+  } else {
+    const inicio = vista < 0 ? somaDias(seg, (vista + 1) * 7) : somaDias(seg, vista * 7);
+    for (let i = 0; i < 7; i++) lista.push(somaDias(inicio, i));
+  }
+  return lista;
+}
+function tituloPeriodo(ini, fim) {
+  const mes = d => d.toLocaleDateString("pt-BR", { month: "long" });
+  if (ini.getTime() === fim.getTime()) return `${ini.getDate()} de ${mes(ini)}`;
+  return ini.getMonth() === fim.getMonth()
+    ? `${ini.getDate()} a ${fim.getDate()} de ${mes(fim)}`
+    : `${ini.getDate()} de ${mes(ini)} a ${fim.getDate()} de ${mes(fim)}`;
+}
 
 const $ = id => document.getElementById(id);
 function el(tag, cls, texto) {
@@ -319,18 +344,14 @@ function criarSlot(chave, data, turno) {
 function renderDias() {
   const cont = $("dias");
   cont.textContent = "";
-  const fim = somaDias(semanaInicio, 6);
-  const mesmoMes = semanaInicio.getMonth() === fim.getMonth();
-  $("tituloSemana").textContent = mesmoMes
-    ? `${semanaInicio.getDate()} a ${fim.getDate()} de ${fim.toLocaleDateString("pt-BR", { month: "long" })}`
-    : `${diaMes(semanaInicio)} a ${diaMes(fim)}`;
+  const dias = diasVisiveis();
+  $("tituloSemana").textContent = (vista === 0 ? "De hoje em diante · " : "") + tituloPeriodo(dias[0], dias[dias.length - 1]);
 
   const soLivres = $("soLivres").checked;
   const hoje = hojeChave();
   let livresSemana = 0, mostrados = 0;
 
-  for (let i = 0; i < 7; i++) {
-    const data = somaDias(semanaInicio, i);
+  for (const data of dias) {
     const chave = chaveData(data);
     const info = infoDia(chave);
     livresSemana += info.livres;
@@ -366,9 +387,9 @@ function renderDias() {
     cont.appendChild(card);
   }
 
-  if (mostrados === 0) cont.appendChild(el("p", "vazio-lista", "🎉 Todos os dias desta semana estão cobertos!"));
-  $("resumoSemana").textContent = livresSemana === 0 ? "Semana toda coberta ✅"
-    : livresSemana === 1 ? "1 turno livre nesta semana" : `${livresSemana} turnos livres nesta semana`;
+  if (mostrados === 0) cont.appendChild(el("p", "vazio-lista", "🎉 Todos os dias exibidos estão cobertos!"));
+  $("resumoSemana").textContent = livresSemana === 0 ? "Todos os turnos cobertos ✅"
+    : livresSemana === 1 ? "1 turno livre nestes dias" : `${livresSemana} turnos livres nestes dias`;
 }
 
 function abrirModal(id, data, turno) {
@@ -407,10 +428,12 @@ $("btnLiberar").onclick = async () => {
   catch { toast("Não foi possível liberar. Tente de novo."); }
 };
 
-$("btnAnterior").onclick = () => { semanaInicio = somaDias(semanaInicio, -7); renderDias(); };
-$("btnProxima").onclick = () => { semanaInicio = somaDias(semanaInicio, 7); renderDias(); };
+// Na segunda-feira, a "semana atual completa" é igual à tela de hoje: pula esse passo
+const ehSegunda = () => hojeData().getDay() === 1;
+$("btnAnterior").onclick = () => { vista--; if (vista === -1 && ehSegunda()) vista--; renderDias(); window.scrollTo({ top: 0 }); };
+$("btnProxima").onclick = () => { vista++; if (vista === -1 && ehSegunda()) vista++; renderDias(); window.scrollTo({ top: 0 }); };
 $("btnHoje").onclick = () => {
-  semanaInicio = inicioDaSemana(new Date()); renderDias();
+  vista = 0; renderDias();
   const h = document.querySelector(".dia.hoje"); if (h) h.scrollIntoView({ behavior: "smooth", block: "center" });
 };
 $("soLivres").onchange = renderDias;
@@ -425,8 +448,8 @@ $("btnCompartilhar").onclick = () =>
 
 $("btnEscalaTexto").onclick = () => {
   const linhas = [`*Escala de cuidados da Nicole* 💙`, $("tituloSemana").textContent, ""];
-  for (let i = 0; i < 7; i++) {
-    const data = somaDias(semanaInicio, i), chave = chaveData(data);
+  for (const data of diasVisiveis()) {
+    const chave = chaveData(data);
     linhas.push(`*${nomeDia(data)} ${diaMes(data)}*`);
     const dia = slots[`${chave}_dia`];
     if (dia) linhas.push(`📅 Dia inteiro: ${dia.nome}`);
@@ -434,7 +457,7 @@ $("btnEscalaTexto").onclick = () => {
     linhas.push("");
   }
   if (/^https?:/.test(location.href)) linhas.push(`Para pegar um turno: ${location.href}`);
-  compartilhar(linhas.join("\n"), "Escala da semana");
+  compartilhar(linhas.join("\n"), "Escala de cuidados");
 };
 
 renderCuidados();
@@ -442,4 +465,4 @@ renderDias();
 iniciarArmazenamento();
 </script>
 </body>
-  </html>
+</html>
