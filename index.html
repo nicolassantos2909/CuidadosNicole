@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escala de Cuidados da Nicole</title>
+<meta name="theme-color" content="#1d5fd1">
+<style>
+  :root{
+    --azul:#1d5fd1; --azul-escuro:#123f8f; --azul-claro:#e8f0ff; --azul-medio:#9dbcf3;
+    --verde:#17915a; --verde-claro:#e3f6ec; --laranja:#c96a00; --laranja-claro:#fff2e0;
+    --texto:#1b2a41; --suave:#5d6b82; --borda:rgba(29,95,209,.16);
+    --vidro:rgba(255,255,255,.78); --raio:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--texto); font-size:17px; line-height:1.4;
+    background-color:#f7faff;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32L28 66zm0 32L0 82' fill='none' stroke='%231d5fd1' stroke-opacity='.07' stroke-width='1.4'/%3E%3C/svg%3E");
+    padding:0 0 60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  header{
+    background:linear-gradient(135deg,var(--azul),var(--azul-escuro));
+    color:#fff;padding:22px 0 26px;border-radius:0 0 26px 26px;
+    box-shadow:0 8px 24px rgba(18,63,143,.25);
+  }
+  header h1{margin:0;font-size:1.45rem;letter-spacing:-.01em}
+  header p{margin:6px 0 14px;opacity:.9;font-size:.98rem}
+  .acoes-topo{display:flex;gap:8px;flex-wrap:wrap}
+  .acoes-topo button{
+    background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);
+    padding:9px 14px;border-radius:999px;font-size:.92rem;font-weight:600;cursor:pointer;
+  }
+  .aviso{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--laranja-claro);
+    color:#7a4300;font-size:.9rem;border:1px solid #f3cf9c}
+  .card{
+    background:var(--vidro);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--borda);border-radius:var(--raio);padding:16px;margin-top:16px;
+    box-shadow:0 4px 18px rgba(29,95,209,.07);
+  }
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card h2{margin:0;font-size:1.1rem}
+  .cuidados-texto{white-space:pre-wrap;margin-top:10px;font-size:1rem}
+  .cuidados-texto.vazio{color:var(--suave);font-style:italic}
+  .atualizado{display:block;margin-top:8px;color:var(--suave);font-size:.8rem}
+  textarea,input[type=text]{
+    width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--azul-medio);
+    background:#fff;color:var(--texto);margin-top:10px;
+  }
+  textarea:focus,input:focus{outline:3px solid rgba(29,95,209,.2);border-color:var(--azul)}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .btn{background:var(--azul);color:#fff;border:0;padding:12px 18px;border-radius:12px;
+    font-weight:700;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--azul);border:1.5px solid var(--azul-medio)}
+  .btn.perigo{background:#fff;color:#b42318;border:1.5px solid #f2b8b5}
+  .btn-link{background:none;border:0;color:var(--azul);font-weight:700;font-size:.95rem;cursor:pointer;padding:6px}
+  .nav-semana{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
+  .nav-semana button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--azul-medio);
+    background:#fff;color:var(--azul);font-size:1.6rem;cursor:pointer;flex:none}
+  .nav-semana .meio{text-align:center}
+  .nav-semana strong{display:block;font-size:1.1rem}
+  .nav-semana small{color:var(--suave);font-size:.9rem}
+  .filtros{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--borda);
+    padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--azul-escuro);cursor:pointer}
+  .chip input{width:18px;height:18px;accent-color:var(--azul)}
+  .dia{margin-top:14px}
+  .dia.passado{opacity:.6}
+  .dia.hoje{border:2px solid var(--azul);box-shadow:0 6px 22px rgba(29,95,209,.18)}
+  .dia-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .dia-head b{font-size:1.08rem;white-space:nowrap}
+  .dia-head .data{color:var(--suave);margin-left:6px}
+  .tag-hoje{background:var(--azul);color:#fff;font-size:.72rem;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+  .badge{font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:var(--verde-claro);color:var(--verde)}
+  .badge.falta{background:var(--laranja-claro);color:var(--laranja)}
+  .turnos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media (max-width:520px){.turnos{grid-template-columns:1fr}}
+  .slot{
+    text-align:left;font:inherit;border-radius:14px;padding:12px;cursor:pointer;min-height:64px;
+    display:flex;flex-direction:column;gap:2px;border:1.5px dashed var(--azul-medio);background:#fff;color:var(--texto);
+  }
+  .slot .nome-turno{font-size:.85rem;font-weight:700;color:var(--suave)}
+  .slot .quem{font-size:1.02rem;font-weight:700}
+  .slot.livre .quem{color:var(--azul);font-weight:600}
+  .slot.ocupado{border:1.5px solid #b9e3cc;background:var(--verde-claro)}
+  .slot.ocupado .quem{color:#0f5e3a}
+  .slot.meu{border:2px solid var(--verde);}
+  .slot .obs{font-size:.85rem;color:var(--suave);margin-top:2px}
+  .slot.dia-todo{grid-column:1/-1}
+  .opcao-dia{margin-top:8px;width:100%;text-align:center;justify-content:center;align-items:center;min-height:auto;
+    border-style:dashed;color:var(--azul);font-weight:600;font-size:.92rem;padding:10px}
+  .vazio-lista{text-align:center;color:var(--suave);padding:30px 10px}
+  .overlay{position:fixed;inset:0;background:rgba(15,30,60,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+  .overlay[hidden]{display:none}
+  .modal{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 30px rgba(0,0,0,.15);animation:sobe .18s ease-out}
+  @media (min-width:600px){.overlay{align-items:center}.modal{border-radius:22px}}
+  @keyframes sobe{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+  .modal h3{margin:0;font-size:1.2rem}
+  .modal .sub{color:var(--suave);margin:4px 0 4px}
+  .modal label{display:block;font-weight:700;margin-top:12px;font-size:.95rem}
+  .modal .row .btn{flex:1}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--texto);color:#fff;
+    padding:12px 18px;border-radius:12px;font-size:.95rem;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .toast[hidden]{display:none}
+  footer{text-align:center;color:var(--suave);font-size:.82rem;margin-top:26px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>💙 Escala de Cuidados da Nicole</h1>
+    <p>Escolha um turno livre e coloque seu nome. Simples assim.</p>
+    <div class="acoes-topo">
+      <button id="btnCompartilhar">🔗 Enviar link</button>
+      <button id="btnEscalaTexto">📲 Enviar escala no WhatsApp</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="aviso" class="aviso" hidden></div>
+
+  <section class="card" id="cuidadosCard">
+    <div class="card-head">
+      <h2>📋 Cuidados e o que observar</h2>
+      <button id="btnEditarCuidados" class="btn-link">Editar</button>
+    </div>
+    <div id="cuidadosVer">
+      <div id="cuidadosTexto" class="cuidados-texto"></div>
+      <small id="cuidadosAtualizado" class="atualizado"></small>
+    </div>
+    <div id="cuidadosEditar" hidden>
+      <textarea id="cuidadosInput" rows="9" placeholder="Ex.:
+• Remédios e horários
+• Alimentação
+• O que observar (febre, dor, pressão...)
+• Telefones de emergência"></textarea>
+      <div class="row">
+        <button id="btnSalvarCuidados" class="btn">Salvar</button>
+        <button id="btnCancelarCuidados" class="btn ghost">Cancelar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="nav-semana">
+    <button id="btnAnterior" aria-label="Semana anterior">‹</button>
+    <div class="meio">
+      <strong id="tituloSemana"></strong>
+      <small id="resumoSemana"></small>
+    </div>
+    <button id="btnProxima" aria-label="Próxima semana">›</button>
+  </section>
+
+  <div class="filtros">
+    <button id="btnHoje" class="chip">📍 Hoje</button>
+    <label class="chip"><input type="checkbox" id="soLivres"> Só dias com vaga</label>
+  </div>
+
+  <main id="dias"></main>
+
+  <footer>Toque em um turno para ficar com ele, editar ou liberar.</footer>
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <h3 id="modalTitulo"></h3>
+    <div id="modalSub" class="sub"></div>
+    <label for="inputNome">Seu nome</label>
+    <input type="text" id="inputNome" autocomplete="name" maxlength="40" placeholder="Digite seu nome">
+    <label for="inputObs">Observação (opcional)</label>
+    <textarea id="inputObs" rows="3" maxlength="300" placeholder="Ex.: chego às 8h / levo almoço / como foi o turno"></textarea>
+    <div class="row">
+      <button id="btnConfirmar" class="btn">Confirmar</button>
+      <button id="btnFechar" class="btn ghost">Cancelar</button>
+    </div>
+    <div class="row">
+      <button id="btnLiberar" class="btn perigo" hidden style="flex:1">Liberar este turno</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyCmTA_1aQiLwTW0H6H5CIYQ_OkPusJZtAc",
+  authDomain: "cuidados-com-a-nicole.firebaseapp.com",
+  projectId: "cuidados-com-a-nicole",
+  storageBucket: "cuidados-com-a-nicole.firebasestorage.app",
+  messagingSenderId: "654987451024",
+  appId: "1:654987451024:web:906872ac11fe12ed69d615"
+};
+
+const TURNOS = [
+  { id: "manha", nome: "Manhã", icone: "☀️" },
+  { id: "tarde", nome: "Tarde", icone: "🌤️" },
+  { id: "noite", nome: "Noite", icone: "🌙" }
+];
+const DIA_TODO = { id: "dia", nome: "Dia inteiro", icone: "📅" };
+
+let slots = {};
+let cuidados = { texto: "", em: 0 };
+let semanaInicio = inicioDaSemana(new Date());
+let slotAberto = null;
+const api = {};
+
+const pad = n => String(n).padStart(2, "0");
+const chaveData = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+function inicioDaSemana(d) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+  return x;
+}
+function somaDias(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const nomeDia = d => cap(d.toLocaleDateString("pt-BR", { weekday: "long" }));
+const diaMes = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+const hojeChave = () => chaveData(new Date());
+
+const $ = id => document.getElementById(id);
+function el(tag, cls, texto) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (texto != null) e.textContent = texto;
+  return e;
+}
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2600);
+}
+const meuNome = () => (localStorage.getItem("meuNome") || "").trim();
+const ehMeu = nome => meuNome() && nome && nome.trim().toLowerCase() === meuNome().toLowerCase();
+
+async function iniciarArmazenamento() {
+  if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+    try {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+      const fs = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+      const db = fs.getFirestore(initializeApp(firebaseConfig));
+      fs.onSnapshot(fs.collection(db, "escala"), snap => {
+        const novo = {}; snap.forEach(d => novo[d.id] = d.data()); slots = novo; renderDias();
+      }, erro => mostrarAviso("Não foi possível carregar a escala (" + erro.code + "). Verifique as regras do Firestore."));
+      fs.onSnapshot(fs.doc(db, "config", "cuidados"), d => {
+        cuidados = d.exists() ? d.data() : { texto: "", em: 0 }; renderCuidados();
+      });
+      api.salvarSlot = (id, dados) => fs.setDoc(fs.doc(db, "escala", id), dados);
+      api.apagarSlot = id => fs.deleteDoc(fs.doc(db, "escala", id));
+      api.salvarCuidados = texto => fs.setDoc(fs.doc(db, "config", "cuidados"), { texto, em: Date.now() });
+      return;
+    } catch (e) {
+      mostrarAviso("Falha ao conectar com o Firebase. Usando modo de teste (dados só neste aparelho).");
+    }
+  } else {
+    mostrarAviso("Modo de teste: os dados ficam salvos só neste aparelho. Configure o Firebase para todos verem a mesma escala.");
+  }
+  const CH = "escalaNicole";
+  const ler = () => { try { return JSON.parse(localStorage.getItem(CH)) || {}; } catch { return {}; } };
+  const gravar = obj => localStorage.setItem(CH, JSON.stringify(obj));
+  const carregar = () => { const o = ler(); slots = o.slots || {}; cuidados = o.cuidados || { texto: "", em: 0 }; renderCuidados(); renderDias(); };
+  window.addEventListener("storage", e => { if (e.key === CH) carregar(); });
+  api.salvarSlot = async (id, dados) => { const o = ler(); o.slots = o.slots || {}; o.slots[id] = dados; gravar(o); carregar(); };
+  api.apagarSlot = async id => { const o = ler(); if (o.slots) delete o.slots[id]; gravar(o); carregar(); };
+  api.salvarCuidados = async texto => { const o = ler(); o.cuidados = { texto, em: Date.now() }; gravar(o); carregar(); };
+  carregar();
+}
+function mostrarAviso(msg) { const a = $("aviso"); a.textContent = msg; a.hidden = false; }
+
+function renderCuidados() {
+  const t = $("cuidadosTexto");
+  if (cuidados.texto && cuidados.texto.trim()) {
+    t.textContent = cuidados.texto; t.classList.remove("vazio");
+  } else {
+    t.textContent = "Nenhum cuidado escrito ainda. Toque em \"Editar\" para anotar remédios, horários, o que observar e telefones importantes.";
+    t.classList.add("vazio");
+  }
+  $("cuidadosAtualizado").textContent = cuidados.em
+    ? "Atualizado em " + new Date(cuidados.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })
+    : "";
+}
+$("btnEditarCuidados").onclick = () => {
+  $("cuidadosInput").value = cuidados.texto || "";
+  $("cuidadosVer").hidden = true; $("cuidadosEditar").hidden = false; $("btnEditarCuidados").hidden = true;
+  $("cuidadosInput").focus();
+};
+function fecharEdicaoCuidados() {
+  $("cuidadosVer").hidden = false; $("cuidadosEditar").hidden = true; $("btnEditarCuidados").hidden = false;
+}
+$("btnCancelarCuidados").onclick = fecharEdicaoCuidados;
+$("btnSalvarCuidados").onclick = async () => {
+  try { await api.salvarCuidados($("cuidadosInput").value.trim()); fecharEdicaoCuidados(); toast("Cuidados salvos ✔"); }
+  catch { toast("Não foi possível salvar. Tente de novo."); }
+};
+
+function infoDia(chave) {
+  const dia = slots[`${chave}_dia`];
+  const ocupados = TURNOS.filter(t => slots[`${chave}_${t.id}`]).length;
+  const livres = dia ? 0 : TURNOS.length - ocupados;
+  return { dia, ocupados, livres };
+}
+
+function criarSlot(chave, data, turno) {
+  const id = `${chave}_${turno.id}`;
+  const s = slots[id];
+  const b = el("button", "slot " + (s ? "ocupado" : "livre") + (s && ehMeu(s.nome) ? " meu" : "") + (turno.id === "dia" ? " dia-todo" : ""));
+  b.type = "button";
+  b.appendChild(el("span", "nome-turno", `${turno.icone} ${turno.nome}`));
+  b.appendChild(el("span", "quem", s ? s.nome + (ehMeu(s.nome) ? " (você)" : "") : "Disponível · toque para ficar"));
+  if (s && s.obs) b.appendChild(el("span", "obs", "📝 " + s.obs));
+  b.onclick = () => abrirModal(id, data, turno);
+  return b;
+}
+
+function renderDias() {
+  const cont = $("dias");
+  cont.textContent = "";
+  const fim = somaDias(semanaInicio, 6);
+  const mesmoMes = semanaInicio.getMonth() === fim.getMonth();
+  $("tituloSemana").textContent = mesmoMes
+    ? `${semanaInicio.getDate()} a ${fim.getDate()} de ${fim.toLocaleDateString("pt-BR", { month: "long" })}`
+    : `${diaMes(semanaInicio)} a ${diaMes(fim)}`;
+
+  const soLivres = $("soLivres").checked;
+  const hoje = hojeChave();
+  let livresSemana = 0, mostrados = 0;
+
+  for (let i = 0; i < 7; i++) {
+    const data = somaDias(semanaInicio, i);
+    const chave = chaveData(data);
+    const info = infoDia(chave);
+    livresSemana += info.livres;
+    if (soLivres && info.livres === 0) continue;
+    mostrados++;
+
+    const card = el("article", "card dia" + (chave === hoje ? " hoje" : "") + (chave < hoje ? " passado" : ""));
+    const head = el("div", "dia-head");
+    const titulo = el("div");
+    titulo.appendChild(el("b", null, nomeDia(data)));
+    titulo.appendChild(el("span", "data", diaMes(data)));
+    if (chave === hoje) titulo.appendChild(el("span", "tag-hoje", "HOJE"));
+    head.appendChild(titulo);
+    head.appendChild(info.livres === 0
+      ? el("span", "badge ok", "✅ Dia coberto")
+      : el("span", "badge falta", info.livres === 1 ? "⚠️ 1 turno livre" : `⚠️ ${info.livres} turnos livres`));
+    card.appendChild(head);
+
+    const grade = el("div", "turnos");
+    if (info.dia) {
+      grade.appendChild(criarSlot(chave, data, DIA_TODO));
+    } else {
+      TURNOS.forEach(t => grade.appendChild(criarSlot(chave, data, t)));
+    }
+    card.appendChild(grade);
+
+    if (!info.dia && info.ocupados === 0) {
+      const b = el("button", "slot opcao-dia", "📅 Ou fique o dia inteiro");
+      b.type = "button";
+      b.onclick = () => abrirModal(`${chave}_dia`, data, DIA_TODO);
+      card.appendChild(b);
+    }
+    cont.appendChild(card);
+  }
+
+  if (mostrados === 0) cont.appendChild(el("p", "vazio-lista", "🎉 Todos os dias desta semana estão cobertos!"));
+  $("resumoSemana").textContent = livresSemana === 0 ? "Semana toda coberta ✅"
+    : livresSemana === 1 ? "1 turno livre nesta semana" : `${livresSemana} turnos livres nesta semana`;
+}
+
+function abrirModal(id, data, turno) {
+  slotAberto = id;
+  const s = slots[id];
+  $("modalTitulo").textContent = `${turno.icone} ${turno.nome}`;
+  $("modalSub").textContent = `${nomeDia(data)}, ${diaMes(data)}`;
+  $("inputNome").value = s ? s.nome : meuNome();
+  $("inputObs").value = s ? (s.obs || "") : "";
+  $("btnConfirmar").textContent = s ? "Salvar alterações" : "Ficar com este turno";
+  $("btnLiberar").hidden = !s;
+  $("btnLiberar").textContent = "Liberar este turno";
+  $("btnLiberar").dataset.confirmar = "";
+  $("overlay").hidden = false;
+  if (!s) setTimeout(() => $("inputNome").focus(), 50);
+}
+function fecharModal() { $("overlay").hidden = true; slotAberto = null; }
+$("btnFechar").onclick = fecharModal;
+$("overlay").addEventListener("click", e => { if (e.target.id === "overlay") fecharModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("overlay").hidden) fecharModal(); });
+
+$("btnConfirmar").onclick = async () => {
+  const nome = $("inputNome").value.trim();
+  if (!nome) { $("inputNome").focus(); toast("Digite seu nome 🙂"); return; }
+  const id = slotAberto;
+  localStorage.setItem("meuNome", nome);
+  try {
+    await api.salvarSlot(id, { nome, obs: $("inputObs").value.trim(), em: Date.now() });
+    fecharModal(); toast("Turno confirmado. Obrigado! 💙");
+  } catch { toast("Não foi possível salvar. Tente de novo."); }
+};
+$("btnLiberar").onclick = async () => {
+  const b = $("btnLiberar");
+  if (!b.dataset.confirmar) { b.dataset.confirmar = "1"; b.textContent = "Toque de novo para confirmar"; return; }
+  try { await api.apagarSlot(slotAberto); fecharModal(); toast("Turno liberado."); }
+  catch { toast("Não foi possível liberar. Tente de novo."); }
+};
+
+$("btnAnterior").onclick = () => { semanaInicio = somaDias(semanaInicio, -7); renderDias(); };
+$("btnProxima").onclick = () => { semanaInicio = somaDias(semanaInicio, 7); renderDias(); };
+$("btnHoje").onclick = () => {
+  semanaInicio = inicioDaSemana(new Date()); renderDias();
+  const h = document.querySelector(".dia.hoje"); if (h) h.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+$("soLivres").onchange = renderDias;
+
+async function compartilhar(texto, titulo) {
+  if (navigator.share) { try { await navigator.share({ title: titulo, text: texto }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(texto); toast("Copiado! É só colar no WhatsApp."); }
+  catch { prompt("Copie o texto:", texto); }
+}
+$("btnCompartilhar").onclick = () =>
+  compartilhar(`Escala de cuidados da Nicole 💙\nEscolha um turno livre e coloque seu nome:\n${location.href}`, "Escala de cuidados");
+
+$("btnEscalaTexto").onclick = () => {
+  const linhas = [`*Escala de cuidados da Nicole* 💙`, $("tituloSemana").textContent, ""];
+  for (let i = 0; i < 7; i++) {
+    const data = somaDias(semanaInicio, i), chave = chaveData(data);
+    linhas.push(`*${nomeDia(data)} ${diaMes(data)}*`);
+    const dia = slots[`${chave}_dia`];
+    if (dia) linhas.push(`📅 Dia inteiro: ${dia.nome}`);
+    else TURNOS.forEach(t => { const s = slots[`${chave}_${t.id}`]; linhas.push(`${t.icone} ${t.nome}: ${s ? s.nome : "_livre_"}`); });
+    linhas.push("");
+  }
+  if (/^https?:/.test(location.href)) linhas.push(`Para pegar um turno: ${location.href}`);
+  compartilhar(linhas.join("\n"), "Escala da semana");
+};
+
+renderCuidados();
+renderDias();
+iniciarArmazenamento();
+</script>
+</body>
+  </html>
