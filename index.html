@@ -3,122 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Escala de Cuidados da Nicole</title>
-<meta name="theme-color" content="#1d5fd1">
+<title>Cuidados da Ni</title>
+<meta name="theme-color" content="#e64a8c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap">
 <style>
   :root{
-    --azul:#1d5fd1; --azul-escuro:#123f8f; --azul-claro:#e8f0ff; --azul-medio:#9dbcf3;
-    --verde:#17915a; --verde-claro:#e3f6ec; --laranja:#c96a00; --laranja-claro:#fff2e0;
-    --texto:#1b2a41; --suave:#5d6b82; --borda:rgba(29,95,209,.16);
-    --vidro:rgba(255,255,255,.78); --raio:18px;
+    --rosa-claro:#fde8f1; --rosa:#f48fb8; --pink:#e64a8c; --pink-forte:#c8306f;
+    --lilas:#c9a8ec; --lilas-claro:#efe4fb; --roxo:#7b4bb7; --roxo-escuro:#4f2a7f;
+    --texto:#3b2340; --suave:#6f5672;
+    --verde:#178a57; --verde-claro:#e3f6ec; --verde-borda:#b5e3cb;
+    --laranja:#b25e08; --laranja-claro:#fff0e3; --laranja-borda:#f6d2ad;
+    --borda:rgba(201,168,236,.55);
+    --vidro:rgba(255,255,255,.74); --raio:22px;
+    --fonte:"Quicksand",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
   body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    color:var(--texto); font-size:17px; line-height:1.4;
-    background-color:#f7faff;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32L28 66zm0 32L0 82' fill='none' stroke='%231d5fd1' stroke-opacity='.07' stroke-width='1.4'/%3E%3C/svg%3E");
+    font-family:var(--fonte);font-weight:500;
+    color:var(--texto); font-size:17px; line-height:1.45;
+    background-color:#fff5f9;
+    /* padrão sutil de coraçõezinhos e florzinhas */
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg opacity='.09'%3E%3Cpath fill='%23e64a8c' d='M19 27c-2.7-3.6-8.5-2.1-8.5 2.5 0 4.3 8.5 9.1 8.5 9.1s8.5-4.8 8.5-9.1c0-4.6-5.8-6.1-8.5-2.5z'/%3E%3Cg fill='%237b4bb7' transform='translate(56 56)'%3E%3Ccircle cy='-4.5' r='2.6'/%3E%3Ccircle cx='4.5' r='2.6'/%3E%3Ccircle cy='4.5' r='2.6'/%3E%3Ccircle cx='-4.5' r='2.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     padding:0 0 60px;
   }
+  button,input,textarea{font-family:inherit}
   .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+  /* ---------- Cabeçalho ---------- */
   header{
-    background:linear-gradient(135deg,var(--azul),var(--azul-escuro));
-    color:#fff;padding:22px 0 26px;border-radius:0 0 26px 26px;
-    box-shadow:0 8px 24px rgba(18,63,143,.25);
+    background:linear-gradient(135deg,var(--pink) 0%,#b44aa6 55%,var(--roxo) 100%);
+    color:#fff;padding:22px 0 26px;border-radius:0 0 30px 30px;
+    box-shadow:0 10px 28px rgba(230,74,140,.28);
   }
-  header h1{margin:0;font-size:1.45rem;letter-spacing:-.01em}
-  header p{margin:6px 0 14px;opacity:.9;font-size:.98rem}
+  header h1{margin:0;font-family:"Pacifico","Quicksand",system-ui,cursive;font-weight:400;
+    font-size:2rem;line-height:1.3;letter-spacing:.01em;text-shadow:0 2px 8px rgba(79,42,127,.25)}
+  header p{margin:4px 0 14px;font-size:1rem;font-weight:600;opacity:.95}
   .acoes-topo{display:flex;gap:8px;flex-wrap:wrap}
   .acoes-topo button{
-    background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);
-    padding:9px 14px;border-radius:999px;font-size:.92rem;font-weight:600;cursor:pointer;
+    background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.5);
+    min-height:44px;padding:9px 16px;border-radius:999px;font-size:.95rem;font-weight:700;cursor:pointer;
   }
-  .aviso{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--laranja-claro);
-    color:#7a4300;font-size:.9rem;border:1px solid #f3cf9c}
+  .acoes-topo button:active{background:rgba(255,255,255,.32)}
+  .aviso{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:var(--laranja-claro);
+    color:#7a3f00;font-size:.92rem;border:1px solid var(--laranja-borda)}
+
+  /* ---------- Cartões (efeito vidro) ---------- */
   .card{
-    background:var(--vidro);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border:1px solid var(--borda);border-radius:var(--raio);padding:16px;margin-top:16px;
-    box-shadow:0 4px 18px rgba(29,95,209,.07);
+    background:var(--vidro);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1.5px solid var(--borda);border-radius:var(--raio);padding:16px 16px 18px;margin-top:16px;
+    box-shadow:0 6px 22px rgba(230,74,140,.08);
   }
   .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .card h2{margin:0;font-size:1.1rem}
-  .cuidados-texto{white-space:pre-wrap;margin-top:10px;font-size:1rem}
-  .cuidados-texto.vazio{color:var(--suave);font-style:italic}
-  .atualizado{display:block;margin-top:8px;color:var(--suave);font-size:.8rem}
-  textarea,input[type=text]{
-    width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--azul-medio);
-    background:#fff;color:var(--texto);margin-top:10px;
+  .card h2{margin:0;font-size:1.12rem;font-weight:700;color:var(--roxo-escuro)}
+  .texto-livre{white-space:pre-wrap;margin-top:10px;font-size:1rem;overflow-wrap:anywhere}
+  .texto-livre.vazio{color:var(--suave);font-style:italic}
+  .texto-livre a{color:var(--pink-forte);font-weight:700;text-decoration:underline;text-underline-offset:3px;
+    display:inline-block;padding:2px 0}
+  .atualizado{display:block;margin-top:8px;color:var(--suave);font-size:.82rem}
+  textarea,input[type=text],input[type=time]{
+    width:100%;font:inherit;font-weight:600;padding:12px;border-radius:14px;border:1.5px solid var(--lilas);
+    background:#fff;color:var(--texto);margin-top:8px;min-height:48px;
   }
-  textarea:focus,input:focus{outline:3px solid rgba(29,95,209,.2);border-color:var(--azul)}
-  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  .btn{background:var(--azul);color:#fff;border:0;padding:12px 18px;border-radius:12px;
-    font-weight:700;font-size:1rem;cursor:pointer}
-  .btn.ghost{background:transparent;color:var(--azul);border:1.5px solid var(--azul-medio)}
-  .btn.perigo{background:#fff;color:#b42318;border:1.5px solid #f2b8b5}
-  .btn-link{background:none;border:0;color:var(--azul);font-weight:700;font-size:.95rem;cursor:pointer;padding:6px}
-  .nav-semana{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
-  .nav-semana button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--azul-medio);
-    background:#fff;color:var(--azul);font-size:1.6rem;cursor:pointer;flex:none}
+  textarea{font-weight:500}
+  textarea:focus,input:focus{outline:3px solid rgba(230,74,140,.22);border-color:var(--pink)}
+  .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .btn{background:linear-gradient(135deg,var(--pink-forte),var(--roxo));color:#fff;border:0;min-height:48px;
+    padding:12px 18px;border-radius:14px;font-weight:700;font-size:1rem;cursor:pointer;
+    box-shadow:0 4px 12px rgba(200,48,111,.22)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:#fff;color:var(--roxo);border:1.5px solid var(--lilas);box-shadow:none}
+  .btn.perigo{background:#fff;color:#b42318;border:1.5px solid #f2b8b5;box-shadow:none}
+  .btn-link{background:var(--rosa-claro);border:1px solid #f9cfe0;color:var(--pink-forte);font-weight:700;
+    font-size:.95rem;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:999px;flex:none}
+  .campo{display:block;font-weight:700;font-size:.95rem;margin-top:12px;color:var(--roxo-escuro)}
+  .campo small{font-weight:600;color:var(--suave)}
+
+  /* ---------- Cartão "Onde ela está" ---------- */
+  .local-card{border-color:#f6bcd5;background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(253,232,241,.82))}
+  .local-lista{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:12px 0 0;font-size:1.02rem}
+  .local-lista dt{font-weight:700;color:var(--suave)}
+  .local-lista dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+  .local-obs{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--lilas-claro);white-space:pre-wrap;overflow-wrap:anywhere}
+
+  /* ---------- Abas ---------- */
+  .abas{position:sticky;top:0;z-index:10;margin-top:16px;padding:8px 0;
+    background:linear-gradient(to bottom,rgba(255,245,249,.97) 75%,rgba(255,245,249,0))}
+  .abas-lista{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .aba{min-height:58px;padding:8px 6px;border-radius:16px;border:1.5px solid #f9cfe0;cursor:pointer;
+    background:var(--rosa-claro);color:var(--roxo-escuro);font-weight:700;font-size:.95rem;line-height:1.15;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+    transition:background .2s,color .2s,box-shadow .2s}
+  .aba .em{font-size:1.3rem}
+  .aba[aria-selected="true"]{background:linear-gradient(135deg,var(--pink-forte),#d0457f);color:#fff;border-color:transparent;
+    box-shadow:0 6px 16px rgba(200,48,111,.3)}
+  .painel[hidden]{display:none}
+  .painel.entrando{animation:aparece .22s ease-out}
+  @keyframes aparece{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- Escala ---------- */
+  .nav-semana{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+  .nav-semana button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--lilas);
+    background:#fff;color:var(--pink-forte);font-size:1.7rem;font-weight:700;cursor:pointer;flex:none;
+    box-shadow:0 3px 10px rgba(230,74,140,.1)}
   .nav-semana .meio{text-align:center}
-  .nav-semana strong{display:block;font-size:1.1rem}
-  .nav-semana small{color:var(--suave);font-size:.9rem}
+  .nav-semana strong{display:block;font-size:1.1rem;color:var(--roxo-escuro)}
+  .nav-semana small{color:var(--suave);font-size:.92rem;font-weight:600}
   .filtros{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
-  .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--borda);
-    padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--azul-escuro);cursor:pointer}
-  .chip input{width:18px;height:18px;accent-color:var(--azul)}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--borda);min-height:44px;
+    padding:8px 16px;border-radius:999px;font-size:.95rem;font-weight:700;color:var(--roxo-escuro);cursor:pointer}
+  .chip input{width:20px;height:20px;accent-color:var(--pink)}
   .dia{margin-top:14px}
   .dia.passado{opacity:.6}
-  .dia.hoje{border:2px solid var(--azul);box-shadow:0 6px 22px rgba(29,95,209,.18)}
-  .dia-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-  .dia-head b{font-size:1.08rem;white-space:nowrap}
-  .dia-head .data{color:var(--suave);margin-left:6px}
-  .tag-hoje{background:var(--azul);color:#fff;font-size:.72rem;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
-  .badge{font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .dia.hoje{border:2px solid var(--pink);box-shadow:0 8px 26px rgba(230,74,140,.2)}
+  .dia-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .dia-head b{font-size:1.1rem;white-space:nowrap;color:var(--roxo-escuro)}
+  .dia-head .data{color:var(--suave);margin-left:6px;font-weight:600}
+  .tag-hoje{background:var(--pink-forte);color:#fff;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+  .badge{font-size:.84rem;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
   .badge.ok{background:var(--verde-claro);color:var(--verde)}
   .badge.falta{background:var(--laranja-claro);color:var(--laranja)}
   .turnos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  @media (max-width:520px){.turnos{grid-template-columns:1fr}}
+  @media (max-width:560px){.turnos{grid-template-columns:1fr}}
   .slot{
-    text-align:left;font:inherit;border-radius:14px;padding:12px;cursor:pointer;min-height:64px;
-    display:flex;flex-direction:column;gap:2px;border:1.5px dashed var(--azul-medio);background:#fff;color:var(--texto);
+    text-align:left;font:inherit;border-radius:16px;padding:12px;cursor:pointer;min-height:66px;
+    display:flex;flex-direction:column;gap:2px;border:2px dashed var(--lilas);background:#fff;color:var(--texto);
   }
-  .slot .nome-turno{font-size:.85rem;font-weight:700;color:var(--suave)}
-  .slot .quem{font-size:1.02rem;font-weight:700}
-  .slot.livre .quem{color:var(--azul);font-weight:600}
-  .slot.ocupado{border:1.5px solid #b9e3cc;background:var(--verde-claro)}
-  .slot.ocupado .quem{color:#0f5e3a}
-  .slot.meu{border:2px solid var(--verde);}
-  .slot .obs{font-size:.85rem;color:var(--suave);margin-top:2px}
+  .slot .nome-turno{font-size:.88rem;font-weight:700;color:var(--suave)}
+  .slot .quem{font-size:1.04rem;font-weight:700;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}
+  .slot .horario{font-size:.9rem;font-weight:600;color:var(--suave);white-space:nowrap}
+  .slot.livre .quem{color:var(--roxo);font-weight:700}
+  .slot.ocupado{border:1.5px solid var(--verde-borda);background:var(--verde-claro)}
+  .slot.ocupado .quem{color:#0e5a37}
+  .slot.ocupado .horario{color:#2f6f51}
+  .slot.meu{border:2.5px solid var(--pink);box-shadow:0 0 0 3px rgba(230,74,140,.12)}
+  .slot .obs{font-size:.88rem;color:var(--suave);margin-top:2px;overflow-wrap:anywhere}
   .slot.dia-todo{grid-column:1/-1}
-  .opcao-dia{margin-top:8px;width:100%;text-align:center;justify-content:center;align-items:center;min-height:auto;
-    border-style:dashed;color:var(--azul);font-weight:600;font-size:.92rem;padding:10px}
-  .vazio-lista{text-align:center;color:var(--suave);padding:30px 10px}
-  .overlay{position:fixed;inset:0;background:rgba(15,30,60,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+  .opcao-dia{margin-top:8px;width:100%;text-align:center;justify-content:center;align-items:center;min-height:48px;
+    color:var(--roxo);font-weight:700;font-size:.95rem;padding:10px}
+  .vazio-lista{text-align:center;color:var(--suave);padding:30px 10px;font-weight:600}
+  .dica{text-align:center;color:var(--suave);font-size:.88rem;margin-top:22px;font-weight:600}
+
+  /* ---------- Janela do turno ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(59,35,64,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
   .overlay[hidden]{display:none}
-  .modal{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
-    box-shadow:0 -10px 30px rgba(0,0,0,.15);animation:sobe .18s ease-out}
-  @media (min-width:600px){.overlay{align-items:center}.modal{border-radius:22px}}
-  @keyframes sobe{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
-  .modal h3{margin:0;font-size:1.2rem}
-  .modal .sub{color:var(--suave);margin:4px 0 4px}
-  .modal label{display:block;font-weight:700;margin-top:12px;font-size:.95rem}
+  .modal{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;
+    padding:20px 18px calc(20px + env(safe-area-inset-bottom));border-top:5px solid var(--rosa);
+    box-shadow:0 -10px 30px rgba(79,42,127,.2);animation:sobe .22s ease-out}
+  @media (min-width:600px){.overlay{align-items:center}.modal{border-radius:26px;border:0;border-top:5px solid var(--rosa)}}
+  @keyframes sobe{from{transform:translateY(30px) scale(.98);opacity:.3}to{transform:none;opacity:1}}
+  .modal h3{margin:0;font-size:1.25rem;color:var(--roxo-escuro)}
+  .modal .sub{color:var(--suave);margin:4px 0 4px;font-weight:600}
+  .modal label{display:block;font-weight:700;margin-top:12px;font-size:.95rem;color:var(--roxo-escuro)}
   .modal .row .btn{flex:1}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--texto);color:#fff;
-    padding:12px 18px;border-radius:12px;font-size:.95rem;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .horario-box{margin-top:14px;padding:10px 12px 12px;border-radius:16px;background:var(--rosa-claro);border:1px solid #f9cfe0}
+  .horario-box .titulo{font-weight:700;color:var(--roxo-escuro);font-size:.95rem}
+  .horas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .horas label{margin-top:6px;font-size:.9rem}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--roxo-escuro);color:#fff;
+    padding:12px 18px;border-radius:14px;font-size:.97rem;font-weight:600;z-index:30;
+    box-shadow:0 6px 20px rgba(79,42,127,.3);max-width:calc(100% - 28px);text-align:center}
   .toast[hidden]{display:none}
-  footer{text-align:center;color:var(--suave);font-size:.82rem;margin-top:26px}
+  footer{text-align:center;color:var(--suave);font-size:.85rem;margin-top:26px;font-weight:600}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <h1>💙 Escala de Cuidados da Nicole</h1>
-    <p>Escolha um turno livre e coloque seu nome. Simples assim.</p>
+    <h1>Cuidados da Ni 💗</h1>
+    <p>Escolha um turno livre, veja as visitas e os cuidados. Simples assim.</p>
     <div class="acoes-topo">
-      <button id="btnCompartilhar">🔗 Enviar link</button>
-      <button id="btnEscalaTexto">📲 Enviar escala no WhatsApp</button>
+      <button id="btnCompartilhar" type="button">🔗 Enviar link</button>
+      <button id="btnEscalaTexto" type="button">📲 Enviar escala no WhatsApp</button>
     </div>
   </div>
 </header>
@@ -126,68 +190,105 @@
 <div class="wrap">
   <div id="aviso" class="aviso" hidden></div>
 
-  <section class="card" id="cuidadosCard">
+  <!-- Cartão "Onde ela está" (sempre visível, acima das abas) -->
+  <section class="card local-card" id="localCard">
     <div class="card-head">
-      <h2>📋 Cuidados e o que observar</h2>
-      <button id="btnEditarCuidados" class="btn-link">Editar</button>
+      <h2>📍 Onde ela está</h2>
+      <button id="btnEditarLocal" class="btn-link" type="button">✏️ Editar</button>
     </div>
-    <div id="cuidadosVer">
-      <div id="cuidadosTexto" class="cuidados-texto"></div>
-      <small id="cuidadosAtualizado" class="atualizado"></small>
+    <div id="localVer">
+      <dl id="localLista" class="local-lista"></dl>
+      <div id="localVazio" class="texto-livre vazio" hidden>Ainda não informamos onde a Ni está. Toque em "Editar" para colocar o hospital, o leito e o quarto. 💗</div>
+      <div id="localObs" class="local-obs" hidden></div>
+      <small id="localAtualizado" class="atualizado"></small>
     </div>
-    <div id="cuidadosEditar" hidden>
-      <textarea id="cuidadosInput" rows="9" placeholder="Ex.:
-• Remédios e horários
-• Alimentação
-• O que observar (febre, dor, pressão...)
-• Telefones de emergência"></textarea>
+    <div id="localEditar" hidden>
+      <label class="campo" for="inLocal">🏥 Local / hospital</label>
+      <input type="text" id="inLocal" maxlength="120" placeholder="Ex.: Hospital São Lucas">
+      <label class="campo" for="inLeito">🛏️ Leito</label>
+      <input type="text" id="inLeito" maxlength="40" placeholder="Ex.: 12B">
+      <label class="campo" for="inAcomodacao">🚪 Acomodação / quarto</label>
+      <input type="text" id="inAcomodacao" maxlength="80" placeholder="Ex.: Quarto 305, 3º andar">
+      <label class="campo" for="inLocalObs">💬 Observação curta <small>(opcional)</small></label>
+      <input type="text" id="inLocalObs" maxlength="160" placeholder="Ex.: Entrar pela recepção B">
       <div class="row">
-        <button id="btnSalvarCuidados" class="btn">Salvar</button>
-        <button id="btnCancelarCuidados" class="btn ghost">Cancelar</button>
+        <button id="btnSalvarLocal" class="btn" type="button">Salvar</button>
+        <button id="btnCancelarLocal" class="btn ghost" type="button">Cancelar</button>
       </div>
     </div>
   </section>
 
-  <section class="nav-semana">
-    <button id="btnAnterior" aria-label="Dias anteriores">‹</button>
-    <div class="meio">
-      <strong id="tituloSemana"></strong>
-      <small id="resumoSemana"></small>
+  <!-- Barra de abas (fica presa no topo ao rolar) -->
+  <nav class="abas" id="abas" aria-label="Seções do app">
+    <div class="abas-lista" role="tablist">
+      <button class="aba" role="tab" type="button" id="aba-escala" data-aba="escala" aria-controls="painel-escala" aria-selected="true"><span class="em">🗓️</span>Escala</button>
+      <button class="aba" role="tab" type="button" id="aba-visitas" data-aba="visitas" aria-controls="painel-visitas" aria-selected="false"><span class="em">💐</span>Visitas</button>
+      <button class="aba" role="tab" type="button" id="aba-cuidados" data-aba="cuidados" aria-controls="painel-cuidados" aria-selected="false"><span class="em">📋</span>Cuidados e observações</button>
     </div>
-    <button id="btnProxima" aria-label="Próximos dias">›</button>
+  </nav>
+
+  <!-- Aba 1: Escala -->
+  <section id="painel-escala" class="painel" role="tabpanel" aria-labelledby="aba-escala">
+    <div class="nav-semana">
+      <button id="btnAnterior" type="button" aria-label="Dias anteriores">‹</button>
+      <div class="meio">
+        <strong id="tituloSemana"></strong>
+        <small id="resumoSemana"></small>
+      </div>
+      <button id="btnProxima" type="button" aria-label="Próximos dias">›</button>
+    </div>
+
+    <div class="filtros">
+      <button id="btnHoje" class="chip" type="button">📍 Hoje</button>
+      <label class="chip"><input type="checkbox" id="soLivres"> Só dias com vaga</label>
+    </div>
+
+    <main id="dias"></main>
+
+    <p class="dica">Toque em um turno para ficar com ele, editar ou liberar.</p>
   </section>
 
-  <div class="filtros">
-    <button id="btnHoje" class="chip">📍 Hoje</button>
-    <label class="chip"><input type="checkbox" id="soLivres"> Só dias com vaga</label>
-  </div>
+  <!-- Aba 2: Visitas (cartões montados pelo JS) -->
+  <section id="painel-visitas" class="painel" role="tabpanel" aria-labelledby="aba-visitas" hidden></section>
 
-  <main id="dias"></main>
+  <!-- Aba 3: Cuidados e observações (cartões montados pelo JS) -->
+  <section id="painel-cuidados" class="painel" role="tabpanel" aria-labelledby="aba-cuidados" hidden></section>
 
-  <footer>Toque em um turno para ficar com ele, editar ou liberar.</footer>
+  <footer>Feito com carinho para a Ni 💗</footer>
 </div>
 
+<!-- Janela do turno -->
 <div id="overlay" class="overlay" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
     <h3 id="modalTitulo"></h3>
     <div id="modalSub" class="sub"></div>
     <label for="inputNome">Seu nome</label>
     <input type="text" id="inputNome" autocomplete="name" maxlength="40" placeholder="Digite seu nome">
+    <div class="horario-box">
+      <div class="titulo">🕐 Horário que vou ficar</div>
+      <div class="horas">
+        <label>Das<input type="time" id="inputInicio"></label>
+        <label>Até<input type="time" id="inputFim"></label>
+      </div>
+    </div>
     <label for="inputObs">Observação (opcional)</label>
-    <textarea id="inputObs" rows="3" maxlength="300" placeholder="Ex.: chego às 8h / levo almoço / como foi o turno"></textarea>
+    <textarea id="inputObs" rows="3" maxlength="300" placeholder="Ex.: levo almoço / como foi o turno"></textarea>
     <div class="row">
-      <button id="btnConfirmar" class="btn">Confirmar</button>
-      <button id="btnFechar" class="btn ghost">Cancelar</button>
+      <button id="btnConfirmar" class="btn" type="button">Confirmar</button>
+      <button id="btnFechar" class="btn ghost" type="button">Cancelar</button>
     </div>
     <div class="row">
-      <button id="btnLiberar" class="btn perigo" hidden style="flex:1">Liberar este turno</button>
+      <button id="btnLiberar" class="btn perigo" type="button" hidden style="flex:1">Liberar este turno</button>
     </div>
   </div>
 </div>
 
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script type="module">
+/* ==========================================================
+   CONFIGURAÇÃO DO FIREBASE (não alterar)
+   ========================================================== */
 const firebaseConfig = {
   apiKey: "AIzaSyCmTA_1aQiLwTW0H6H5CIYQ_OkPusJZtAc",
   authDomain: "cuidados-com-a-nicole.firebaseapp.com",
@@ -197,19 +298,61 @@ const firebaseConfig = {
   appId: "1:654987451024:web:906872ac11fe12ed69d615"
 };
 
+/* ==========================================================
+   DEFINIÇÕES FIXAS: turnos, abas e cartões de texto
+   ========================================================== */
 const TURNOS = [
   { id: "manha", nome: "Manhã", icone: "☀️" },
   { id: "tarde", nome: "Tarde", icone: "🌤️" },
   { id: "noite", nome: "Noite", icone: "🌙" }
 ];
 const DIA_TODO = { id: "dia", nome: "Dia inteiro", icone: "📅" };
+const ABAS = ["escala", "visitas", "cuidados"];
 
-let slots = {};
-let cuidados = { texto: "", em: 0 };
+// Cartões da aba Visitas -> documento config/visitas (um campo por cartão)
+const SECOES_VISITAS = [
+  { campo: "horarios", emoji: "🕐", titulo: "Horários de visita",
+    exemplo: "Ex.:\n• Segunda a sexta: 14h às 16h\n• Sábado e domingo: 10h às 12h" },
+  { campo: "comoChegar", emoji: "🏥", titulo: "Onde fica / como chegar",
+    exemplo: "Ex.:\n• Endereço: Rua ..., nº ...\n• Andar e quarto\n• Estacionamento\n• Ônibus / metrô / aplicativo" },
+  { campo: "regras", emoji: "📌", titulo: "Regras da visita",
+    exemplo: "Ex.:\n• Até 2 pessoas por vez\n• Levar documento com foto\n• Idade mínima: 12 anos\n• Pode levar: ...  Não pode: flores, comida" },
+  { campo: "obs", emoji: "💬", titulo: "Observações",
+    exemplo: "Ex.: avisar no grupo antes de ir / melhor horário para visitar" }
+];
+
+// Cartões novos da aba Cuidados -> documento config/cuidadosSecoes
+const SECOES_CUIDADOS = [
+  { campo: "medicacao", emoji: "💊", titulo: "Medicação",
+    exemplo: "Ex.:\n• Remédio X — 1 comprimido — 8h e 20h\n• Remédio Y — 10 gotas — após o almoço" },
+  { campo: "cuidados", emoji: "💗", titulo: "Cuidados que a Ni precisa",
+    exemplo: "Ex.:\n• Ajudar a mudar de posição a cada 2h\n• Hidratar a pele\n• Observar febre, dor, pressão" },
+  { campo: "tarefas", emoji: "✅", titulo: "O que precisa ser feito",
+    exemplo: "Ex.:\n• Manhã: banho e café\n• Tarde: fisioterapia\n• Noite: conferir remédios" },
+  { campo: "alimentacao", emoji: "🍽️", titulo: "Alimentação",
+    exemplo: "Ex.:\n• Dieta leve, sem sal\n• Água: pelo menos 1,5 L por dia\n• Evitar: ..." },
+  { campo: "deslocamento", emoji: "🚗", titulo: "Deslocamentos",
+    exemplo: "Ex.:\n• Consulta no dia 15, às 9h, Clínica ...\n• Como ir: carro / táxi / ambulância" },
+  { campo: "contatos", emoji: "☎️", titulo: "Contatos e emergência", telefones: true,
+    exemplo: "Ex.:\n• Médico(a): Dr(a). ... — (11) 99999-0000\n• SAMU: 192\n• Familiar responsável: ... — (11) 98888-0000" }
+];
+
+/* ==========================================================
+   ESTADO DO APP
+   ========================================================== */
+let slots = {};                         // coleção "escala"
+let cuidados = { texto: "", em: 0 };    // config/cuidados (observações gerais)
+let local = {};                         // config/local
+let visitas = {};                       // config/visitas
+let cuidadosSecoes = {};                // config/cuidadosSecoes
 let vista = 0; // 0 = de hoje em diante; negativo = semanas anteriores; positivo = próximas semanas
 let slotAberto = null;
-const api = {};
+const api = {};                         // funções de gravação (Firebase ou modo de teste)
+const atualizadores = [];               // funções que redesenham os cartões de texto
 
+/* ==========================================================
+   UTILITÁRIOS DE DATA E DOM
+   ========================================================== */
 const pad = n => String(n).padStart(2, "0");
 const chaveData = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 function inicioDaSemana(d) {
@@ -224,8 +367,35 @@ const diaMes = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
 const hojeChave = () => chaveData(new Date());
 const hojeData = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
 
-/* 0 -> de hoje até domingo (no domingo: domingo + 3 próximos dias)
-   -1 -> semana atual completa | -2... semanas anteriores | 1, 2... próximas semanas */
+// "Atualizado em dd/mm/aa hh:mm"
+function textoAtualizado(em) {
+  if (!em) return "";
+  const d = new Date(em);
+  return `Atualizado em ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${String(d.getFullYear()).slice(-2)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+const $ = id => document.getElementById(id);
+function el(tag, cls, texto) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (texto != null) e.textContent = texto;
+  return e;
+}
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2800);
+}
+const meuNome = () => (localStorage.getItem("meuNome") || "").trim();
+const ehMeu = nome => meuNome() && nome && nome.trim().toLowerCase() === meuNome().toLowerCase();
+
+// Horário de um turno: só vale se tiver início e fim (registros antigos não têm)
+const temHorario = h => !!(h && typeof h === "object" && h.inicio && h.fim);
+
+/* ==========================================================
+   NAVEGAÇÃO DOS DIAS DA ESCALA
+   0 -> de hoje até domingo (no domingo: domingo + 3 próximos dias)
+   -1 -> semana atual completa | -2... semanas anteriores | 1, 2... próximas semanas
+   ========================================================== */
 function diasVisiveis() {
   const hoje = hojeData();
   const seg = inicioDaSemana(hoje);
@@ -248,19 +418,10 @@ function tituloPeriodo(ini, fim) {
     : `${ini.getDate()} de ${mes(ini)} a ${fim.getDate()} de ${mes(fim)}`;
 }
 
-const $ = id => document.getElementById(id);
-function el(tag, cls, texto) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (texto != null) e.textContent = texto;
-  return e;
-}
-function toast(msg) {
-  const t = $("toast"); t.textContent = msg; t.hidden = false;
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2600);
-}
-const meuNome = () => (localStorage.getItem("meuNome") || "").trim();
-const ehMeu = nome => meuNome() && nome && nome.trim().toLowerCase() === meuNome().toLowerCase();
+/* ==========================================================
+   ARMAZENAMENTO: Firestore (ou localStorage no modo de teste)
+   ========================================================== */
+function renderTudo() { renderLocal(); renderCartoes(); renderDias(); }
 
 async function iniciarArmazenamento() {
   if (firebaseConfig.apiKey && firebaseConfig.projectId) {
@@ -268,15 +429,26 @@ async function iniciarArmazenamento() {
       const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
       const fs = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
       const db = fs.getFirestore(initializeApp(firebaseConfig));
+      const docConfig = id => fs.doc(db, "config", id);
+
+      // Leitura em tempo real
       fs.onSnapshot(fs.collection(db, "escala"), snap => {
         const novo = {}; snap.forEach(d => novo[d.id] = d.data()); slots = novo; renderDias();
       }, erro => mostrarAviso("Não foi possível carregar a escala (" + erro.code + "). Verifique as regras do Firestore."));
-      fs.onSnapshot(fs.doc(db, "config", "cuidados"), d => {
-        cuidados = d.exists() ? d.data() : { texto: "", em: 0 }; renderCuidados();
+      fs.onSnapshot(docConfig("cuidados"), d => {
+        cuidados = d.exists() ? d.data() : { texto: "", em: 0 }; renderCartoes();
       });
+      fs.onSnapshot(docConfig("local"), d => { local = d.exists() ? d.data() : {}; renderLocal(); });
+      fs.onSnapshot(docConfig("visitas"), d => { visitas = d.exists() ? d.data() : {}; renderCartoes(); });
+      fs.onSnapshot(docConfig("cuidadosSecoes"), d => { cuidadosSecoes = d.exists() ? d.data() : {}; renderCartoes(); });
+
+      // Gravação (sempre com merge nos documentos de config, para não apagar outros campos)
       api.salvarSlot = (id, dados) => fs.setDoc(fs.doc(db, "escala", id), dados);
       api.apagarSlot = id => fs.deleteDoc(fs.doc(db, "escala", id));
-      api.salvarCuidados = texto => fs.setDoc(fs.doc(db, "config", "cuidados"), { texto, em: Date.now() });
+      api.salvarCuidados = texto => fs.setDoc(docConfig("cuidados"), { texto, em: Date.now() }, { merge: true });
+      api.salvarLocal = dados => fs.setDoc(docConfig("local"), { ...dados, em: Date.now() }, { merge: true });
+      api.salvarSecao = (docId, campo, texto) =>
+        fs.setDoc(docConfig(docId), { [campo]: { texto, em: Date.now() } }, { merge: true });
       return;
     } catch (e) {
       mostrarAviso("Falha ao conectar com o Firebase. Usando modo de teste (dados só neste aparelho).");
@@ -284,44 +456,224 @@ async function iniciarArmazenamento() {
   } else {
     mostrarAviso("Modo de teste: os dados ficam salvos só neste aparelho. Configure o Firebase para todos verem a mesma escala.");
   }
+
+  // ---- Modo de teste: tudo guardado no localStorage deste aparelho ----
   const CH = "escalaNicole";
   const ler = () => { try { return JSON.parse(localStorage.getItem(CH)) || {}; } catch { return {}; } };
   const gravar = obj => localStorage.setItem(CH, JSON.stringify(obj));
-  const carregar = () => { const o = ler(); slots = o.slots || {}; cuidados = o.cuidados || { texto: "", em: 0 }; renderCuidados(); renderDias(); };
+  const carregar = () => {
+    const o = ler();
+    slots = o.slots || {};
+    cuidados = o.cuidados || { texto: "", em: 0 };
+    local = o.local || {};
+    visitas = o.visitas || {};
+    cuidadosSecoes = o.cuidadosSecoes || {};
+    renderTudo();
+  };
   window.addEventListener("storage", e => { if (e.key === CH) carregar(); });
   api.salvarSlot = async (id, dados) => { const o = ler(); o.slots = o.slots || {}; o.slots[id] = dados; gravar(o); carregar(); };
   api.apagarSlot = async id => { const o = ler(); if (o.slots) delete o.slots[id]; gravar(o); carregar(); };
-  api.salvarCuidados = async texto => { const o = ler(); o.cuidados = { texto, em: Date.now() }; gravar(o); carregar(); };
+  api.salvarCuidados = async texto => { const o = ler(); o.cuidados = { ...(o.cuidados || {}), texto, em: Date.now() }; gravar(o); carregar(); };
+  api.salvarLocal = async dados => { const o = ler(); o.local = { ...(o.local || {}), ...dados, em: Date.now() }; gravar(o); carregar(); };
+  api.salvarSecao = async (docId, campo, texto) => {
+    const o = ler(); o[docId] = { ...(o[docId] || {}), [campo]: { texto, em: Date.now() } }; gravar(o); carregar();
+  };
   carregar();
 }
 function mostrarAviso(msg) { const a = $("aviso"); a.textContent = msg; a.hidden = false; }
 
-function renderCuidados() {
-  const t = $("cuidadosTexto");
-  if (cuidados.texto && cuidados.texto.trim()) {
-    t.textContent = cuidados.texto; t.classList.remove("vazio");
-  } else {
-    t.textContent = "Nenhum cuidado escrito ainda. Toque em \"Editar\" para anotar remédios, horários, o que observar e telefones importantes.";
-    t.classList.add("vazio");
+/* ==========================================================
+   ABAS (hash da URL: #escala, #visitas, #cuidados)
+   ========================================================== */
+let abaAtual = null;
+function abaDoHash() {
+  const h = (location.hash || "").replace("#", "").toLowerCase();
+  return ABAS.includes(h) ? h : "escala";
+}
+function mostrarAba(nome, { gravarHash = true, animar = true } = {}) {
+  if (!ABAS.includes(nome)) nome = "escala";
+  const mudou = nome !== abaAtual;
+  abaAtual = nome;
+  ABAS.forEach(a => {
+    const ativa = a === nome;
+    $("aba-" + a).setAttribute("aria-selected", ativa ? "true" : "false");
+    $("aba-" + a).tabIndex = ativa ? 0 : -1;
+    const p = $("painel-" + a);
+    p.hidden = !ativa;
+    p.classList.remove("entrando");
+    if (ativa && mudou && animar) { void p.offsetWidth; p.classList.add("entrando"); }
+  });
+  // replaceState não gera "pulo" de rolagem nem enche o histórico
+  if (gravarHash && location.hash !== "#" + nome) history.replaceState(null, "", "#" + nome);
+}
+// Se a pessoa rolou para baixo, volta para o início do conteúdo das abas
+function rolarParaAbas() {
+  const topo = $("abas").getBoundingClientRect().top + window.scrollY;
+  if (window.scrollY > topo) window.scrollTo({ top: topo });
+}
+document.querySelectorAll(".aba").forEach(b => {
+  b.onclick = () => { mostrarAba(b.dataset.aba); rolarParaAbas(); };
+});
+// Setas do teclado entre as abas (acessibilidade)
+$("abas").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const i = ABAS.indexOf(abaAtual);
+  const prox = ABAS[(i + (e.key === "ArrowRight" ? 1 : ABAS.length - 1)) % ABAS.length];
+  mostrarAba(prox); $("aba-" + prox).focus();
+});
+window.addEventListener("hashchange", () => mostrarAba(abaDoHash(), { gravarHash: false }));
+
+/* ==========================================================
+   CARTÃO "ONDE ELA ESTÁ" (config/local)
+   ========================================================== */
+const CAMPOS_LOCAL = [
+  { campo: "local", rotulo: "🏥 Local", input: "inLocal" },
+  { campo: "leito", rotulo: "🛏️ Leito", input: "inLeito" },
+  { campo: "acomodacao", rotulo: "🚪 Quarto", input: "inAcomodacao" }
+];
+const valorLocal = c => (typeof local[c] === "string" ? local[c].trim() : "");
+
+function renderLocal() {
+  const lista = $("localLista");
+  lista.textContent = "";
+  let algum = false;
+  for (const c of CAMPOS_LOCAL) {
+    const v = valorLocal(c.campo);
+    if (!v) continue;
+    algum = true;
+    lista.appendChild(el("dt", null, c.rotulo));
+    lista.appendChild(el("dd", null, v));
   }
-  $("cuidadosAtualizado").textContent = cuidados.em
-    ? "Atualizado em " + new Date(cuidados.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })
-    : "";
+  const obs = valorLocal("obs");
+  $("localObs").textContent = obs ? "💬 " + obs : "";
+  $("localObs").hidden = !obs;
+  lista.hidden = !algum;
+  $("localVazio").hidden = algum || !!obs;
+  $("localAtualizado").textContent = (algum || obs) ? textoAtualizado(local.em) : "";
 }
-$("btnEditarCuidados").onclick = () => {
-  $("cuidadosInput").value = cuidados.texto || "";
-  $("cuidadosVer").hidden = true; $("cuidadosEditar").hidden = false; $("btnEditarCuidados").hidden = true;
-  $("cuidadosInput").focus();
+$("btnEditarLocal").onclick = () => {
+  CAMPOS_LOCAL.forEach(c => $(c.input).value = valorLocal(c.campo));
+  $("inLocalObs").value = valorLocal("obs");
+  $("localVer").hidden = true; $("localEditar").hidden = false; $("btnEditarLocal").hidden = true;
+  $("inLocal").focus();
 };
-function fecharEdicaoCuidados() {
-  $("cuidadosVer").hidden = false; $("cuidadosEditar").hidden = true; $("btnEditarCuidados").hidden = false;
+function fecharEdicaoLocal() {
+  $("localVer").hidden = false; $("localEditar").hidden = true; $("btnEditarLocal").hidden = false;
 }
-$("btnCancelarCuidados").onclick = fecharEdicaoCuidados;
-$("btnSalvarCuidados").onclick = async () => {
-  try { await api.salvarCuidados($("cuidadosInput").value.trim()); fecharEdicaoCuidados(); toast("Cuidados salvos ✔"); }
+$("btnCancelarLocal").onclick = fecharEdicaoLocal;
+$("btnSalvarLocal").onclick = async () => {
+  const b = $("btnSalvarLocal"); b.disabled = true;
+  const dados = {
+    local: $("inLocal").value.trim(),
+    leito: $("inLeito").value.trim(),
+    acomodacao: $("inAcomodacao").value.trim(),
+    obs: $("inLocalObs").value.trim()
+  };
+  try { await api.salvarLocal(dados); fecharEdicaoLocal(); toast("Local salvo ✔ 💗"); }
   catch { toast("Não foi possível salvar. Tente de novo."); }
+  finally { b.disabled = false; }
 };
 
+/* ==========================================================
+   CARTÕES DE TEXTO EDITÁVEIS (Visitas e Cuidados)
+   ========================================================== */
+
+// Escreve o texto no elemento, transformando telefones em links tel: (sem innerHTML)
+const RE_TELEFONE = /(?:\+|\()?\d[\d  ().-]*\d/g;
+function escreverComTelefones(alvo, texto) {
+  alvo.textContent = "";
+  let ultimo = 0;
+  for (const m of texto.matchAll(RE_TELEFONE)) {
+    const bruto = m[0];
+    const digitos = bruto.replace(/\D/g, "");
+    // Aceita números curtos de emergência (190, 192, 193) e telefones de 8 a 13 dígitos
+    const emergencia = /^(190|192|193|199|188)$/.test(digitos) && bruto === digitos;
+    if (!emergencia && (digitos.length < 8 || digitos.length > 13)) continue;
+    alvo.appendChild(document.createTextNode(texto.slice(ultimo, m.index)));
+    const a = el("a", null, bruto);
+    a.href = "tel:" + (bruto.trim().startsWith("+") ? "+" : "") + digitos;
+    alvo.appendChild(a);
+    ultimo = m.index + bruto.length;
+  }
+  alvo.appendChild(document.createTextNode(texto.slice(ultimo)));
+}
+
+// Monta um cartão com Ver / Editar → textarea → Salvar / Cancelar
+function criarCartaoTexto(container, { emoji, titulo, exemplo, ler, salvar, telefones }) {
+  const card = el("section", "card");
+  const head = el("div", "card-head");
+  head.appendChild(el("h2", null, `${emoji} ${titulo}`));
+  const btnEditar = el("button", "btn-link", "✏️ Editar"); btnEditar.type = "button";
+  btnEditar.setAttribute("aria-label", "Editar " + titulo);
+  head.appendChild(btnEditar);
+
+  const ver = el("div");
+  const texto = el("div", "texto-livre");
+  const atualizado = el("small", "atualizado");
+  ver.append(texto, atualizado);
+
+  const editar = el("div"); editar.hidden = true;
+  const ta = el("textarea"); ta.rows = 7; ta.placeholder = exemplo; ta.setAttribute("aria-label", titulo);
+  const row = el("div", "row");
+  const btnSalvar = el("button", "btn", "Salvar"); btnSalvar.type = "button";
+  const btnCancelar = el("button", "btn ghost", "Cancelar"); btnCancelar.type = "button";
+  row.append(btnSalvar, btnCancelar);
+  editar.append(ta, row);
+
+  card.append(head, ver, editar);
+  container.appendChild(card);
+
+  const dados = () => { const d = ler(); return d && typeof d === "object" ? d : {}; };
+  function atualizar() {
+    const d = dados();
+    const t = typeof d.texto === "string" ? d.texto : "";
+    if (t.trim()) {
+      texto.classList.remove("vazio");
+      if (telefones) escreverComTelefones(texto, t); else texto.textContent = t;
+      atualizado.textContent = textoAtualizado(d.em);
+    } else {
+      texto.classList.add("vazio");
+      texto.textContent = "Ainda não preenchido. Toque em \"Editar\" para escrever.\n" + exemplo;
+      atualizado.textContent = "";
+    }
+  }
+  function fechar() { ver.hidden = false; editar.hidden = true; btnEditar.hidden = false; }
+  btnEditar.onclick = () => {
+    ta.value = dados().texto || "";
+    ver.hidden = true; editar.hidden = false; btnEditar.hidden = true;
+    ta.focus();
+  };
+  btnCancelar.onclick = fechar;
+  btnSalvar.onclick = async () => {
+    btnSalvar.disabled = true;
+    try { await salvar(ta.value.trim()); fechar(); toast("Salvo ✔ 💗"); }
+    catch { toast("Não foi possível salvar. Tente de novo."); }
+    finally { btnSalvar.disabled = false; }
+  };
+  atualizadores.push(atualizar);
+  atualizar();
+}
+function renderCartoes() { atualizadores.forEach(f => f()); }
+
+function montarCartoes() {
+  // Aba Visitas
+  SECOES_VISITAS.forEach(s => criarCartaoTexto($("painel-visitas"), {
+    ...s, ler: () => visitas[s.campo], salvar: texto => api.salvarSecao("visitas", s.campo, texto)
+  }));
+  // Aba Cuidados: primeiro o texto já existente em config/cuidados
+  criarCartaoTexto($("painel-cuidados"), {
+    emoji: "📝", titulo: "Observações gerais",
+    exemplo: "Ex.:\n• O que observar (febre, dor, pressão...)\n• Recados importantes para quem for cuidar",
+    ler: () => cuidados, salvar: texto => api.salvarCuidados(texto)
+  });
+  SECOES_CUIDADOS.forEach(s => criarCartaoTexto($("painel-cuidados"), {
+    ...s, ler: () => cuidadosSecoes[s.campo], salvar: texto => api.salvarSecao("cuidadosSecoes", s.campo, texto)
+  }));
+}
+
+/* ==========================================================
+   ESCALA: desenho dos dias e turnos
+   ========================================================== */
 function infoDia(chave) {
   const dia = slots[`${chave}_dia`];
   const ocupados = TURNOS.filter(t => slots[`${chave}_${t.id}`]).length;
@@ -335,7 +687,14 @@ function criarSlot(chave, data, turno) {
   const b = el("button", "slot " + (s ? "ocupado" : "livre") + (s && ehMeu(s.nome) ? " meu" : "") + (turno.id === "dia" ? " dia-todo" : ""));
   b.type = "button";
   b.appendChild(el("span", "nome-turno", `${turno.icone} ${turno.nome}`));
-  b.appendChild(el("span", "quem", s ? s.nome + (ehMeu(s.nome) ? " (você)" : "") : "Disponível · toque para ficar"));
+  if (s) {
+    const quem = el("span", "quem");
+    quem.appendChild(el("span", null, s.nome + (ehMeu(s.nome) ? " (você)" : "")));
+    if (temHorario(s.horario)) quem.appendChild(el("span", "horario", `· 🕐 ${s.horario.inicio} – ${s.horario.fim}`));
+    b.appendChild(quem);
+  } else {
+    b.appendChild(el("span", "quem", "Disponível · toque para ficar"));
+  }
   if (s && s.obs) b.appendChild(el("span", "obs", "📝 " + s.obs));
   b.onclick = () => abrirModal(id, data, turno);
   return b;
@@ -378,6 +737,7 @@ function renderDias() {
     }
     card.appendChild(grade);
 
+    // "Dia inteiro" só aparece se nenhum turno do dia foi pego
     if (!info.dia && info.ocupados === 0) {
       const b = el("button", "slot opcao-dia", "📅 Ou fique o dia inteiro");
       b.type = "button";
@@ -392,6 +752,9 @@ function renderDias() {
     : livresSemana === 1 ? "1 turno livre nestes dias" : `${livresSemana} turnos livres nestes dias`;
 }
 
+/* ==========================================================
+   JANELA DO TURNO (pegar, editar, liberar)
+   ========================================================== */
 function abrirModal(id, data, turno) {
   slotAberto = id;
   const s = slots[id];
@@ -399,12 +762,15 @@ function abrirModal(id, data, turno) {
   $("modalSub").textContent = `${nomeDia(data)}, ${diaMes(data)}`;
   $("inputNome").value = s ? s.nome : meuNome();
   $("inputObs").value = s ? (s.obs || "") : "";
+  // Registros antigos sem horário: campos vêm vazios
+  $("inputInicio").value = s && temHorario(s.horario) ? s.horario.inicio : "";
+  $("inputFim").value = s && temHorario(s.horario) ? s.horario.fim : "";
   $("btnConfirmar").textContent = s ? "Salvar alterações" : "Ficar com este turno";
   $("btnLiberar").hidden = !s;
   $("btnLiberar").textContent = "Liberar este turno";
   $("btnLiberar").dataset.confirmar = "";
   $("overlay").hidden = false;
-  if (!s) setTimeout(() => $("inputNome").focus(), 50);
+  if (!s) setTimeout(() => (meuNome() ? $("inputInicio") : $("inputNome")).focus(), 50);
 }
 function fecharModal() { $("overlay").hidden = true; slotAberto = null; }
 $("btnFechar").onclick = fecharModal;
@@ -414,53 +780,81 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("overla
 $("btnConfirmar").onclick = async () => {
   const nome = $("inputNome").value.trim();
   if (!nome) { $("inputNome").focus(); toast("Digite seu nome 🙂"); return; }
+  const inicio = $("inputInicio").value, fim = $("inputFim").value;
+  if (!inicio) { $("inputInicio").focus(); toast("Coloque a partir de que horas você vai ficar 🕐"); return; }
+  if (!fim) { $("inputFim").focus(); toast("Coloque até que horas você vai ficar 🕐"); return; }
   const id = slotAberto;
   localStorage.setItem("meuNome", nome);
+  const b = $("btnConfirmar"); b.disabled = true;
   try {
-    await api.salvarSlot(id, { nome, obs: $("inputObs").value.trim(), em: Date.now() });
-    fecharModal(); toast("Turno confirmado. Obrigado! 💙");
+    await api.salvarSlot(id, { nome, obs: $("inputObs").value.trim(), horario: { inicio, fim }, em: Date.now() });
+    fecharModal(); toast("Turno confirmado. Obrigado! 💗");
   } catch { toast("Não foi possível salvar. Tente de novo."); }
+  finally { b.disabled = false; }
 };
 $("btnLiberar").onclick = async () => {
   const b = $("btnLiberar");
+  // Dois toques para liberar (sem confirm())
   if (!b.dataset.confirmar) { b.dataset.confirmar = "1"; b.textContent = "Toque de novo para confirmar"; return; }
   try { await api.apagarSlot(slotAberto); fecharModal(); toast("Turno liberado."); }
   catch { toast("Não foi possível liberar. Tente de novo."); }
 };
 
+/* ==========================================================
+   BOTÕES DE NAVEGAÇÃO DA ESCALA
+   ========================================================== */
 // Na segunda-feira, a "semana atual completa" é igual à tela de hoje: pula esse passo
 const ehSegunda = () => hojeData().getDay() === 1;
-$("btnAnterior").onclick = () => { vista--; if (vista === -1 && ehSegunda()) vista--; renderDias(); window.scrollTo({ top: 0 }); };
-$("btnProxima").onclick = () => { vista++; if (vista === -1 && ehSegunda()) vista++; renderDias(); window.scrollTo({ top: 0 }); };
+$("btnAnterior").onclick = () => { vista--; if (vista === -1 && ehSegunda()) vista--; renderDias(); rolarParaAbas(); };
+$("btnProxima").onclick = () => { vista++; if (vista === -1 && ehSegunda()) vista++; renderDias(); rolarParaAbas(); };
 $("btnHoje").onclick = () => {
   vista = 0; renderDias();
   const h = document.querySelector(".dia.hoje"); if (h) h.scrollIntoView({ behavior: "smooth", block: "center" });
 };
 $("soLivres").onchange = renderDias;
 
+/* ==========================================================
+   COMPARTILHAR (link e texto para o WhatsApp)
+   ========================================================== */
+function copiarSemClipboard(texto) {
+  const ta = el("textarea"); ta.value = texto; ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; }
+  ta.remove();
+  return ok;
+}
 async function compartilhar(texto, titulo) {
   if (navigator.share) { try { await navigator.share({ title: titulo, text: texto }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  try { await navigator.clipboard.writeText(texto); toast("Copiado! É só colar no WhatsApp."); }
-  catch { prompt("Copie o texto:", texto); }
+  try { await navigator.clipboard.writeText(texto); toast("Copiado! É só colar no WhatsApp."); return; } catch { /* tenta o método antigo */ }
+  toast(copiarSemClipboard(texto) ? "Copiado! É só colar no WhatsApp." : "Não consegui copiar automaticamente. Tente de novo.");
 }
-$("btnCompartilhar").onclick = () =>
-  compartilhar(`Escala de cuidados da Nicole 💙\nEscolha um turno livre e coloque seu nome:\n${location.href}`, "Escala de cuidados");
+const linkApp = () => location.href.split("#")[0];
 
+$("btnCompartilhar").onclick = () =>
+  compartilhar(`Cuidados da Ni 💗\nEscala, visitas e cuidados. Escolha um turno livre e coloque seu nome:\n${linkApp()}`, "Cuidados da Ni");
+
+const horarioZap = s => temHorario(s.horario) ? ` (${s.horario.inicio}–${s.horario.fim})` : "";
 $("btnEscalaTexto").onclick = () => {
-  const linhas = [`*Escala de cuidados da Nicole* 💙`, $("tituloSemana").textContent, ""];
+  const linhas = [`*Cuidados da Ni* 💗`, $("tituloSemana").textContent, ""];
   for (const data of diasVisiveis()) {
     const chave = chaveData(data);
     linhas.push(`*${nomeDia(data)} ${diaMes(data)}*`);
     const dia = slots[`${chave}_dia`];
-    if (dia) linhas.push(`📅 Dia inteiro: ${dia.nome}`);
-    else TURNOS.forEach(t => { const s = slots[`${chave}_${t.id}`]; linhas.push(`${t.icone} ${t.nome}: ${s ? s.nome : "_livre_"}`); });
+    if (dia) linhas.push(`📅 Dia inteiro: ${dia.nome}${horarioZap(dia)}`);
+    else TURNOS.forEach(t => { const s = slots[`${chave}_${t.id}`]; linhas.push(`${t.icone} ${t.nome}: ${s ? s.nome + horarioZap(s) : "_livre_"}`); });
     linhas.push("");
   }
-  if (/^https?:/.test(location.href)) linhas.push(`Para pegar um turno: ${location.href}`);
-  compartilhar(linhas.join("\n"), "Escala de cuidados");
+  if (/^https?:/.test(location.href)) linhas.push(`Para pegar um turno: ${linkApp()}#escala`);
+  compartilhar(linhas.join("\n"), "Cuidados da Ni");
 };
 
-renderCuidados();
+/* ==========================================================
+   INÍCIO
+   ========================================================== */
+montarCartoes();
+mostrarAba(abaDoHash(), { gravarHash: false, animar: false });
+renderLocal();
 renderDias();
 iniciarArmazenamento();
 </script>
