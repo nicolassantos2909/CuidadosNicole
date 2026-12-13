@@ -25,7 +25,6 @@
     font-family:var(--fonte);font-weight:500;
     color:var(--texto); font-size:17px; line-height:1.45;
     background-color:#fff5f9;
-    /* padrão sutil de coraçõezinhos e florzinhas */
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg opacity='.09'%3E%3Cpath fill='%23e64a8c' d='M19 27c-2.7-3.6-8.5-2.1-8.5 2.5 0 4.3 8.5 9.1 8.5 9.1s8.5-4.8 8.5-9.1c0-4.6-5.8-6.1-8.5-2.5z'/%3E%3Cg fill='%237b4bb7' transform='translate(56 56)'%3E%3Ccircle cy='-4.5' r='2.6'/%3E%3Ccircle cx='4.5' r='2.6'/%3E%3Ccircle cy='4.5' r='2.6'/%3E%3Ccircle cx='-4.5' r='2.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     padding:0 0 60px;
   }
@@ -39,7 +38,8 @@
     box-shadow:0 10px 28px rgba(230,74,140,.28);
   }
   header h1{margin:0;font-family:"Pacifico","Quicksand",system-ui,cursive;font-weight:400;
-    font-size:2rem;line-height:1.3;letter-spacing:.01em;text-shadow:0 2px 8px rgba(79,42,127,.25)}
+    font-size:2rem;line-height:1.3;letter-spacing:.01em;text-shadow:0 2px 8px rgba(79,42,127,.25);
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   header p{margin:4px 0 14px;font-size:1rem;font-weight:600;opacity:.95}
   .acoes-topo{display:flex;gap:8px;flex-wrap:wrap}
   .acoes-topo button{
@@ -47,6 +47,7 @@
     min-height:44px;padding:9px 16px;border-radius:999px;font-size:.95rem;font-weight:700;cursor:pointer;
   }
   .acoes-topo button:active{background:rgba(255,255,255,.32)}
+  header .nota{margin:8px 0 0;font-size:.85rem;font-weight:600;opacity:.9}
   .aviso{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:var(--laranja-claro);
     color:#7a3f00;font-size:.92rem;border:1px solid var(--laranja-borda)}
 
@@ -56,7 +57,7 @@
     border:1.5px solid var(--borda);border-radius:var(--raio);padding:16px 16px 18px;margin-top:16px;
     box-shadow:0 6px 22px rgba(230,74,140,.08);
   }
-  .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
   .card h2{margin:0;font-size:1.12rem;font-weight:700;color:var(--roxo-escuro)}
   .texto-livre{white-space:pre-wrap;margin-top:10px;font-size:1rem;overflow-wrap:anywhere}
   .texto-livre.vazio{color:var(--suave);font-style:italic}
@@ -82,12 +83,12 @@
   .campo{display:block;font-weight:700;font-size:.95rem;margin-top:12px;color:var(--roxo-escuro)}
   .campo small{font-weight:600;color:var(--suave)}
 
-  /* ---------- Cartão "Onde ela está" ---------- */
-  .local-card{border-color:#f6bcd5;background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(253,232,241,.82))}
-  .local-lista{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0 0;font-size:1.02rem}
-  .local-lista dt{font-weight:700;color:var(--suave)}
-  .local-lista dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-  .local-obs{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--lilas-claro);white-space:pre-wrap;overflow-wrap:anywhere}
+  /* ---------- Cartão de destaque (topo) ---------- */
+  .destaque{border-color:#f6bcd5;background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(253,232,241,.82))}
+  .lista-def{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0 0;font-size:1.02rem}
+  .lista-def dt{font-weight:700;color:var(--suave)}
+  .lista-def dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+  .nota-caixa{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--lilas-claro);white-space:pre-wrap;overflow-wrap:anywhere}
 
   /* ---------- Abas ---------- */
   .abas{position:sticky;top:0;z-index:10;margin-top:16px;padding:8px 0;
@@ -104,7 +105,7 @@
   .painel.entrando{animation:aparece .22s ease-out}
   @keyframes aparece{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  /* ---------- Escala ---------- */
+  /* ---------- Dias (escala e visitas) ---------- */
   .nav-semana{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
   .nav-semana button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--lilas);
     background:#fff;color:var(--pink-forte);font-size:1.7rem;font-weight:700;cursor:pointer;flex:none;
@@ -164,12 +165,13 @@
   .faixa-topo .vagas-txt{color:var(--suave);font-weight:600;font-size:.95rem}
   .faixa-nomes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .nome-visita{font:inherit;font-weight:700;font-size:.95rem;min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;
-    background:var(--verde-claro);color:#0e5a37;border:1.5px solid var(--verde-borda)}
+    background:var(--verde-claro);color:#0e5a37;border:1.5px solid var(--verde-borda);display:inline-flex;align-items:center}
   .nome-visita.meu{border-color:var(--pink)}
+  .nome-visita.fixo{cursor:default}
   .faixa .btn{margin-top:10px}
   .outros-titulo{margin:14px 0 0;font-size:.95rem;font-weight:700;color:var(--suave)}
 
-  /* ---------- Janelas (turno e visita) ---------- */
+  /* ---------- Janelas ---------- */
   .overlay{position:fixed;inset:0;background:rgba(59,35,64,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
   .overlay[hidden]{display:none}
   .modal{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;
@@ -191,6 +193,8 @@
     box-shadow:0 6px 20px rgba(79,42,127,.3);max-width:calc(100% - 28px);text-align:center}
   .toast[hidden]{display:none}
   footer{text-align:center;color:var(--suave);font-size:.85rem;margin-top:26px;font-weight:600}
+  .link-discreto{display:block;margin:10px auto 0;background:none;border:0;color:var(--suave);font:inherit;
+    font-size:.82rem;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px}
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -201,102 +205,31 @@
 
 <header>
   <div class="wrap">
-    <h1>Cuidados da Ni 💗</h1>
-    <p>Escala, visitas e cuidados em um só lugar.</p>
-    <div class="acoes-topo">
+    <h1 id="tituloApp">Cuidados da Ni 💗</h1>
+    <p id="subtitulo">Marque aqui o seu horário de visita.</p>
+    <div class="acoes-topo" id="acoesTopo">
       <button id="btnCompartilhar" type="button">Enviar link</button>
-      <button id="btnEscalaTexto" type="button">Enviar escala no WhatsApp</button>
     </div>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap" id="conteudo">
   <div id="aviso" class="aviso" hidden></div>
 
-  <!-- Cartão "Onde ela está" (sempre visível, acima das abas) -->
-  <section class="card local-card" id="localCard">
-    <div class="card-head">
-      <h2>Onde ela está</h2>
-      <button id="btnEditarLocal" class="btn-link" type="button">Editar</button>
-    </div>
-    <div id="localVer">
-      <dl id="localLista" class="local-lista"></dl>
-      <div id="localVazio" class="texto-livre vazio" hidden>Ainda não informado. Toque em Editar.</div>
-      <div id="localObs" class="local-obs" hidden></div>
-      <small id="localAtualizado" class="atualizado"></small>
-    </div>
-    <div id="localEditar" hidden>
-      <label class="campo" for="inLocal">Local / hospital</label>
-      <input type="text" id="inLocal" maxlength="120" placeholder="Ex.: Hospital São Lucas">
-      <label class="campo" for="inLeito">Leito</label>
-      <input type="text" id="inLeito" maxlength="40" placeholder="Ex.: 12B">
-      <label class="campo" for="inAcomodacao">Acomodação / quarto</label>
-      <input type="text" id="inAcomodacao" maxlength="80" placeholder="Ex.: Quarto 305, 3º andar">
-      <label class="campo" for="inLocalObs">Observação <small>(opcional)</small></label>
-      <input type="text" id="inLocalObs" maxlength="160" placeholder="Ex.: Entrar pela recepção B">
-      <div class="row">
-        <button id="btnSalvarLocal" class="btn" type="button">Salvar</button>
-        <button id="btnCancelarLocal" class="btn ghost" type="button">Cancelar</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Barra de abas (fica presa no topo ao rolar) -->
-  <nav class="abas" id="abas" aria-label="Seções do app">
-    <div class="abas-lista" role="tablist">
-      <button class="aba" role="tab" type="button" id="aba-escala" data-aba="escala" aria-controls="painel-escala" aria-selected="true"><span class="em">🗓️</span>Escala</button>
-      <button class="aba" role="tab" type="button" id="aba-visitas" data-aba="visitas" aria-controls="painel-visitas" aria-selected="false"><span class="em">❤️</span>Visitas</button>
-      <button class="aba" role="tab" type="button" id="aba-cuidados" data-aba="cuidados" aria-controls="painel-cuidados" aria-selected="false"><span class="em">📋</span>Cuidados</button>
-    </div>
-  </nav>
-
-  <!-- Aba 1: Escala -->
-  <section id="painel-escala" class="painel" role="tabpanel" aria-labelledby="aba-escala">
-    <div class="nav-semana">
-      <button id="btnAnterior" type="button" aria-label="Dias anteriores">‹</button>
-      <div class="meio">
-        <strong id="tituloSemana"></strong>
-        <small id="resumoSemana"></small>
-      </div>
-      <button id="btnProxima" type="button" aria-label="Próximos dias">›</button>
-    </div>
-
-    <div class="filtros">
-      <button id="btnHoje" class="chip" type="button">Hoje</button>
-      <label class="chip"><input type="checkbox" id="soLivres"> Só dias com vaga</label>
-    </div>
-
-    <main id="dias"></main>
-
-    <p class="dica">Toque em um turno para ficar com ele, editar ou liberar.</p>
-  </section>
-
-  <!-- Aba 2: Visitas -->
-  <section id="painel-visitas" class="painel" role="tabpanel" aria-labelledby="aba-visitas" hidden>
-    <!-- Cartão "Como funcionam as visitas" (montado pelo JS) -->
+  <!-- Visitas -->
+  <section id="painel-visitas" class="painel">
     <div id="visitasResumo"></div>
 
-    <!-- Horários de visita (configuráveis) -->
     <section class="card" id="horariosCard">
-      <div class="card-head">
+      <div class="card-head" id="horariosHead">
         <h2>Horários de visita</h2>
-        <button id="btnAlterarHorarios" class="btn-link" type="button">Alterar horários</button>
       </div>
       <div id="horariosVer">
         <ul id="horariosLista" class="faixas-lista"></ul>
-        <div id="horariosVazio" class="texto-livre vazio" hidden>Nenhum horário de visita cadastrado ainda. Toque em Alterar horários.</div>
-      </div>
-      <div id="horariosEditar" hidden>
-        <div id="horariosLinhas"></div>
-        <button id="btnAddFaixa" class="btn ghost largo" type="button" style="margin-top:12px">+ Adicionar horário</button>
-        <div class="row">
-          <button id="btnSalvarHorarios" class="btn" type="button" style="flex:1">Salvar</button>
-          <button id="btnCancelarHorarios" class="btn ghost" type="button" style="flex:1">Cancelar</button>
-        </div>
+        <div id="horariosVazio" class="texto-livre vazio" hidden>Nenhum horário de visita cadastrado ainda.</div>
       </div>
     </section>
 
-    <!-- Escala de visitas -->
     <div class="nav-semana" style="margin-top:20px">
       <button id="vAnterior" type="button" aria-label="Dias anteriores">‹</button>
       <div class="meio">
@@ -313,36 +246,7 @@
     <button id="btnVisitasTexto" class="btn ghost largo" type="button" style="margin-top:18px">Enviar visitas no WhatsApp</button>
   </section>
 
-  <!-- Aba 3: Cuidados (cartões montados pelo JS) -->
-  <section id="painel-cuidados" class="painel" role="tabpanel" aria-labelledby="aba-cuidados" hidden></section>
-
-  <footer>Feito com carinho para a Ni</footer>
-</div>
-
-<!-- Janela do turno -->
-<div id="overlay" class="overlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
-    <h3 id="modalTitulo"></h3>
-    <div id="modalSub" class="sub"></div>
-    <label for="inputNome">Seu nome</label>
-    <input type="text" id="inputNome" autocomplete="name" maxlength="40" placeholder="Digite seu nome">
-    <div class="horario-box">
-      <div class="titulo">Horário que vou ficar</div>
-      <div class="horas">
-        <label>Das<input type="time" id="inputInicio"></label>
-        <label>Até<input type="time" id="inputFim"></label>
-      </div>
-    </div>
-    <label for="inputObs">Observação (opcional)</label>
-    <textarea id="inputObs" rows="3" maxlength="300" placeholder="Ex.: levo almoço"></textarea>
-    <div class="row">
-      <button id="btnConfirmar" class="btn" type="button">Confirmar</button>
-      <button id="btnFechar" class="btn ghost" type="button">Cancelar</button>
-    </div>
-    <div class="row">
-      <button id="btnLiberar" class="btn perigo" type="button" hidden style="flex:1">Liberar este turno</button>
-    </div>
-  </div>
+  <footer id="rodape">Feito com carinho para a Ni</footer>
 </div>
 
 <!-- Janela da visita -->
@@ -370,6 +274,14 @@
 
 <script type="module">
 /* ==========================================================
+   CÓDIGO DE ACESSO DA FAMÍLIA
+   Para trocar o código, basta mudar este valor e fazer o deploy.
+   Quem já estava liberado perde o acesso e precisa do link novo.
+   Link: endereço do app + ?acesso=CODIGO
+   ========================================================== */
+const CODIGO_FAMILIA = "ni-familia-2026";
+
+/* ==========================================================
    CONFIGURAÇÃO DO FIREBASE (não alterar)
    ========================================================== */
 const firebaseConfig = {
@@ -382,7 +294,29 @@ const firebaseConfig = {
 };
 
 /* ==========================================================
-   DEFINIÇÕES FIXAS: turnos, abas e cartões de texto
+   MODO DE ACESSO (público x família)
+   ========================================================== */
+// Lê ?acesso= da URL: se o código estiver certo, libera este aparelho.
+// Em qualquer caso, tira o parâmetro da barra de endereço.
+function lerAcessoDaUrl() {
+  const url = new URL(location.href);
+  if (!url.searchParams.has("acesso")) return false;
+  const codigo = (url.searchParams.get("acesso") || "").trim();
+  url.searchParams.delete("acesso");
+  history.replaceState(null, "", url.pathname + url.search + url.hash);
+  if (codigo === CODIGO_FAMILIA) { localStorage.setItem("acessoFamilia", CODIGO_FAMILIA); return true; }
+  return false; // código errado: ignora em silêncio
+}
+const acabouDeLiberar = lerAcessoDaUrl();
+const FAMILIA = localStorage.getItem("acessoFamilia") === CODIGO_FAMILIA;
+// Decisão central: tudo que é da família passa por aqui
+const ehFamilia = () => FAMILIA;
+
+// Endereço do app sem código e sem hash
+const linkBase = () => location.href.split(/[?#]/)[0];
+
+/* ==========================================================
+   DEFINIÇÕES FIXAS
    ========================================================== */
 const TURNOS = [
   { id: "manha", nome: "Manhã", icone: "☀️" },
@@ -416,17 +350,17 @@ const SECOES_CUIDADOS = [
 /* ==========================================================
    ESTADO DO APP
    ========================================================== */
-let slots = {};                         // coleção "escala"
-let cuidados = { texto: "", em: 0 };    // config/cuidados (observações gerais)
-let local = {};                         // config/local
+let slots = {};                         // coleção "escala" (só família)
+let cuidados = { texto: "", em: 0 };    // config/cuidados (só família)
+let local = {};                         // config/local (só família)
+let cuidadosSecoes = {};                // config/cuidadosSecoes (só família)
 let visitas = {};                       // config/visitas (resumo + campos antigos)
-let cuidadosSecoes = {};                // config/cuidadosSecoes
 let visitasHorarios = { faixas: [] };   // config/visitasHorarios
 let visitasDia = {};                    // { "AAAA-MM-DD": { reservas: {...} } }
 let vista = 0;        // navegação da Escala: 0 = de hoje em diante; negativo = anteriores; positivo = próximas
-let vistaVisitas = 0; // navegação da escala de Visitas (independente)
+let vistaVisitas = 0; // navegação das Visitas (independente)
 let slotAberto = null;
-let visitaAberta = null;                // { dia, data, faixa, id, inicio, fim }
+let visitaAberta = null;
 const api = {};                         // funções de gravação (Firebase ou modo de teste)
 const atualizadores = [];               // funções que redesenham os cartões de texto
 
@@ -463,15 +397,26 @@ function el(tag, cls, texto) {
   if (texto != null) e.textContent = texto;
   return e;
 }
+function botao(cls, texto) { const b = el("button", cls, texto); b.type = "button"; return b; }
 function toast(msg) {
   const t = $("toast"); t.textContent = msg; t.hidden = false;
   clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2800);
 }
 const meuNome = () => (localStorage.getItem("meuNome") || "").trim();
 const ehMeu = nome => meuNome() && nome && nome.trim().toLowerCase() === meuNome().toLowerCase();
-
-// Horário de um turno: só vale se tiver início e fim (registros antigos não têm)
 const temHorario = h => !!(h && typeof h === "object" && h.inicio && h.fim);
+
+// Ids das visitas marcadas neste aparelho (o público só edita essas)
+function minhasVisitas() {
+  try { const a = JSON.parse(localStorage.getItem("minhasVisitas")); return Array.isArray(a) ? a : []; } catch { return []; }
+}
+function guardarMinhaVisita(id) {
+  const a = minhasVisitas(); if (!a.includes(id)) { a.push(id); localStorage.setItem("minhasVisitas", JSON.stringify(a)); }
+}
+function esquecerMinhaVisita(id) {
+  localStorage.setItem("minhasVisitas", JSON.stringify(minhasVisitas().filter(x => x !== id)));
+}
+const podeEditarVisita = id => ehFamilia() || minhasVisitas().includes(id);
 
 /* ==========================================================
    NAVEGAÇÃO DOS DIAS (usada pela Escala e pelas Visitas)
@@ -506,8 +451,12 @@ function moverVista(v, passo) { v += passo; if (v === -1 && ehSegunda()) v += pa
 
 /* ==========================================================
    ARMAZENAMENTO: Firestore (ou localStorage no modo de teste)
+   No modo público, só os dados de visitas são lidos.
    ========================================================== */
-function renderTudo() { renderLocal(); renderCartoes(); renderDias(); renderHorarios(); renderVisitas(); }
+function renderTudo() {
+  if (ehFamilia()) { renderLocal(); renderDias(); }
+  renderCartoes(); renderHorarios(); renderVisitas();
+}
 
 // Erro usado quando o horário lota enquanto a pessoa preenchia
 class Lotado extends Error {}
@@ -520,16 +469,8 @@ async function iniciarArmazenamento() {
       const db = fs.getFirestore(initializeApp(firebaseConfig));
       const docConfig = id => fs.doc(db, "config", id);
 
-      // Leitura em tempo real
-      fs.onSnapshot(fs.collection(db, "escala"), snap => {
-        const novo = {}; snap.forEach(d => novo[d.id] = d.data()); slots = novo; renderDias();
-      }, erro => mostrarAviso("Não foi possível carregar a escala (" + erro.code + "). Verifique as regras do Firestore."));
-      fs.onSnapshot(docConfig("cuidados"), d => {
-        cuidados = d.exists() ? d.data() : { texto: "", em: 0 }; renderCartoes();
-      });
-      fs.onSnapshot(docConfig("local"), d => { local = d.exists() ? d.data() : {}; renderLocal(); });
+      // ---- Visitas (público e família) ----
       fs.onSnapshot(docConfig("visitas"), d => { visitas = d.exists() ? d.data() : {}; renderCartoes(); });
-      fs.onSnapshot(docConfig("cuidadosSecoes"), d => { cuidadosSecoes = d.exists() ? d.data() : {}; renderCartoes(); });
       fs.onSnapshot(docConfig("visitasHorarios"), d => {
         visitasHorarios = d.exists() ? d.data() : { faixas: [] }; renderHorarios(); renderVisitas();
       });
@@ -543,11 +484,6 @@ async function iniciarArmazenamento() {
         visitasDia = novo; renderVisitas();
       }, erro => mostrarAviso("Não foi possível carregar as visitas (" + erro.code + ")."));
 
-      // Gravação (sempre com merge nos documentos de config, para não apagar outros campos)
-      api.salvarSlot = (id, dados) => fs.setDoc(fs.doc(db, "escala", id), dados);
-      api.apagarSlot = id => fs.deleteDoc(fs.doc(db, "escala", id));
-      api.salvarCuidados = texto => fs.setDoc(docConfig("cuidados"), { texto, em: Date.now() }, { merge: true });
-      api.salvarLocal = dados => fs.setDoc(docConfig("local"), { ...dados, em: Date.now() }, { merge: true });
       api.salvarSecao = (docId, campo, texto) =>
         fs.setDoc(docConfig(docId), { [campo]: { texto, em: Date.now() } }, { merge: true });
       api.salvarHorarios = faixas => fs.setDoc(docConfig("visitasHorarios"), { faixas, em: Date.now() }, { merge: true });
@@ -560,9 +496,24 @@ async function iniciarArmazenamento() {
       });
       api.removerReserva = (dia, id) =>
         fs.setDoc(docConfig(PREFIXO_VISITAS_DIA + dia), { reservas: { [id]: fs.deleteField() } }, { merge: true });
+
+      // ---- Família: escala, cuidados e local (não são lidos no modo público) ----
+      if (ehFamilia()) {
+        fs.onSnapshot(fs.collection(db, "escala"), snap => {
+          const novo = {}; snap.forEach(d => novo[d.id] = d.data()); slots = novo; renderDias();
+        }, erro => mostrarAviso("Não foi possível carregar a escala (" + erro.code + "). Verifique as regras do Firestore."));
+        fs.onSnapshot(docConfig("cuidados"), d => { cuidados = d.exists() ? d.data() : { texto: "", em: 0 }; renderCartoes(); });
+        fs.onSnapshot(docConfig("local"), d => { local = d.exists() ? d.data() : {}; renderLocal(); });
+        fs.onSnapshot(docConfig("cuidadosSecoes"), d => { cuidadosSecoes = d.exists() ? d.data() : {}; renderCartoes(); });
+
+        api.salvarSlot = (id, dados) => fs.setDoc(fs.doc(db, "escala", id), dados);
+        api.apagarSlot = id => fs.deleteDoc(fs.doc(db, "escala", id));
+        api.salvarCuidados = texto => fs.setDoc(docConfig("cuidados"), { texto, em: Date.now() }, { merge: true });
+        api.salvarLocal = dados => fs.setDoc(docConfig("local"), { ...dados, em: Date.now() }, { merge: true });
+      }
       return;
     } catch (e) {
-      mostrarAviso("Falha ao conectar com o Firebase. Usando modo de teste (dados só neste aparelho).");
+      mostrarAviso("Falha ao conectar. Usando modo de teste (dados só neste aparelho).");
     }
   } else {
     mostrarAviso("Modo de teste: os dados ficam salvos só neste aparelho.");
@@ -574,13 +525,15 @@ async function iniciarArmazenamento() {
   const gravar = obj => localStorage.setItem(CH, JSON.stringify(obj));
   const carregar = () => {
     const o = ler();
-    slots = o.slots || {};
-    cuidados = o.cuidados || { texto: "", em: 0 };
-    local = o.local || {};
     visitas = o.visitas || {};
-    cuidadosSecoes = o.cuidadosSecoes || {};
     visitasHorarios = o.visitasHorarios || { faixas: [] };
     visitasDia = o.visitasDia || {};
+    if (ehFamilia()) {
+      slots = o.slots || {};
+      cuidados = o.cuidados || { texto: "", em: 0 };
+      local = o.local || {};
+      cuidadosSecoes = o.cuidadosSecoes || {};
+    }
     renderTudo();
   };
   window.addEventListener("storage", e => { if (e.key === CH) carregar(); });
@@ -609,99 +562,7 @@ async function iniciarArmazenamento() {
 function mostrarAviso(msg) { const a = $("aviso"); a.textContent = msg; a.hidden = false; }
 
 /* ==========================================================
-   ABAS (hash da URL: #escala, #visitas, #cuidados)
-   ========================================================== */
-let abaAtual = null;
-function abaDoHash() {
-  const h = (location.hash || "").replace("#", "").toLowerCase();
-  return ABAS.includes(h) ? h : "escala";
-}
-function mostrarAba(nome, { gravarHash = true, animar = true } = {}) {
-  if (!ABAS.includes(nome)) nome = "escala";
-  const mudou = nome !== abaAtual;
-  abaAtual = nome;
-  ABAS.forEach(a => {
-    const ativa = a === nome;
-    $("aba-" + a).setAttribute("aria-selected", ativa ? "true" : "false");
-    $("aba-" + a).tabIndex = ativa ? 0 : -1;
-    const p = $("painel-" + a);
-    p.hidden = !ativa;
-    p.classList.remove("entrando");
-    if (ativa && mudou && animar) { void p.offsetWidth; p.classList.add("entrando"); }
-  });
-  // replaceState não gera "pulo" de rolagem nem enche o histórico
-  if (gravarHash && location.hash !== "#" + nome) history.replaceState(null, "", "#" + nome);
-}
-// Se a pessoa rolou para baixo, volta para o início do conteúdo das abas
-function rolarParaAbas() {
-  const topo = $("abas").getBoundingClientRect().top + window.scrollY;
-  if (window.scrollY > topo) window.scrollTo({ top: topo });
-}
-document.querySelectorAll(".aba").forEach(b => {
-  b.onclick = () => { mostrarAba(b.dataset.aba); rolarParaAbas(); };
-});
-// Setas do teclado entre as abas (acessibilidade)
-$("abas").addEventListener("keydown", e => {
-  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  const i = ABAS.indexOf(abaAtual);
-  const prox = ABAS[(i + (e.key === "ArrowRight" ? 1 : ABAS.length - 1)) % ABAS.length];
-  mostrarAba(prox); $("aba-" + prox).focus();
-});
-window.addEventListener("hashchange", () => mostrarAba(abaDoHash(), { gravarHash: false }));
-
-/* ==========================================================
-   CARTÃO "ONDE ELA ESTÁ" (config/local)
-   ========================================================== */
-const CAMPOS_LOCAL = [
-  { campo: "local", rotulo: "Local", input: "inLocal" },
-  { campo: "leito", rotulo: "Leito", input: "inLeito" },
-  { campo: "acomodacao", rotulo: "Quarto", input: "inAcomodacao" }
-];
-const valorLocal = c => (typeof local[c] === "string" ? local[c].trim() : "");
-
-function renderLocal() {
-  const lista = $("localLista");
-  lista.textContent = "";
-  let algum = false;
-  for (const c of CAMPOS_LOCAL) {
-    const v = valorLocal(c.campo);
-    if (!v) continue;
-    algum = true;
-    lista.appendChild(el("dt", null, c.rotulo));
-    lista.appendChild(el("dd", null, v));
-  }
-  const obs = valorLocal("obs");
-  $("localObs").textContent = obs;
-  $("localObs").hidden = !obs;
-  lista.hidden = !algum;
-  $("localVazio").hidden = algum || !!obs;
-  $("localAtualizado").textContent = (algum || obs) ? textoAtualizado(local.em) : "";
-}
-$("btnEditarLocal").onclick = () => {
-  CAMPOS_LOCAL.forEach(c => $(c.input).value = valorLocal(c.campo));
-  $("inLocalObs").value = valorLocal("obs");
-  $("localVer").hidden = true; $("localEditar").hidden = false; $("btnEditarLocal").hidden = true;
-  $("inLocal").focus();
-};
-function fecharEdicaoLocal() {
-  $("localVer").hidden = false; $("localEditar").hidden = true; $("btnEditarLocal").hidden = false;
-}
-$("btnCancelarLocal").onclick = fecharEdicaoLocal;
-$("btnSalvarLocal").onclick = async () => {
-  const b = $("btnSalvarLocal"); b.disabled = true;
-  const dados = {
-    local: $("inLocal").value.trim(),
-    leito: $("inLeito").value.trim(),
-    acomodacao: $("inAcomodacao").value.trim(),
-    obs: $("inLocalObs").value.trim()
-  };
-  try { await api.salvarLocal(dados); fecharEdicaoLocal(); toast("Salvo."); }
-  catch { toast("Não foi possível salvar. Tente de novo."); }
-  finally { b.disabled = false; }
-};
-
-/* ==========================================================
-   CARTÕES DE TEXTO EDITÁVEIS (Visitas e Cuidados)
+   CARTÕES DE TEXTO (Visitas e Cuidados)
    ========================================================== */
 
 // Escreve o texto no elemento, transformando telefones em links tel: (sem innerHTML)
@@ -724,47 +585,51 @@ function escreverComTelefones(alvo, texto) {
   alvo.appendChild(document.createTextNode(texto.slice(ultimo)));
 }
 
-// Monta um cartão com Ver / Editar → textarea → Salvar / Cancelar
+// Monta um cartão de texto. Se "editavel", tem Editar → textarea → Salvar / Cancelar.
 // textoInicial (opcional): texto sugerido no Editar quando o cartão ainda está vazio
-function criarCartaoTexto(container, { titulo, exemplo, ler, salvar, telefones, textoInicial }) {
+function criarCartaoTexto(container, { titulo, exemplo, ler, salvar, telefones, textoInicial, editavel = true, vazio }) {
   const card = el("section", "card");
   const head = el("div", "card-head");
   head.appendChild(el("h2", null, titulo));
-  const btnEditar = el("button", "btn-link", "Editar"); btnEditar.type = "button";
-  btnEditar.setAttribute("aria-label", "Editar " + titulo);
-  head.appendChild(btnEditar);
+  card.appendChild(head);
 
   const ver = el("div");
   const texto = el("div", "texto-livre");
   const atualizado = el("small", "atualizado");
   ver.append(texto, atualizado);
-
-  const editar = el("div"); editar.hidden = true;
-  const ta = el("textarea"); ta.rows = 7; ta.placeholder = exemplo; ta.setAttribute("aria-label", titulo);
-  const row = el("div", "row");
-  const btnSalvar = el("button", "btn", "Salvar"); btnSalvar.type = "button";
-  const btnCancelar = el("button", "btn ghost", "Cancelar"); btnCancelar.type = "button";
-  row.append(btnSalvar, btnCancelar);
-  editar.append(ta, row);
-
-  card.append(head, ver, editar);
+  card.appendChild(ver);
   container.appendChild(card);
 
   const dados = () => { const d = ler(); return d && typeof d === "object" ? d : {}; };
   const textoAtual = () => (typeof dados().texto === "string" ? dados().texto : "");
   function atualizar() {
-    const d = dados();
     const t = textoAtual();
     if (t.trim()) {
       texto.classList.remove("vazio");
       if (telefones) escreverComTelefones(texto, t); else texto.textContent = t;
-      atualizado.textContent = textoAtualizado(d.em);
+      atualizado.textContent = textoAtualizado(dados().em);
     } else {
       texto.classList.add("vazio");
-      texto.textContent = "Ainda não preenchido. Toque em Editar.";
+      texto.textContent = vazio || "Ainda não preenchido. Toque em Editar.";
       atualizado.textContent = "";
     }
   }
+  atualizadores.push(atualizar);
+  atualizar();
+  if (!editavel) return;
+
+  const btnEditar = botao("btn-link", "Editar");
+  btnEditar.setAttribute("aria-label", "Editar " + titulo);
+  head.appendChild(btnEditar);
+  const editar = el("div"); editar.hidden = true;
+  const ta = el("textarea"); ta.rows = 7; ta.placeholder = exemplo; ta.setAttribute("aria-label", titulo);
+  const row = el("div", "row");
+  const btnSalvar = botao("btn", "Salvar");
+  const btnCancelar = botao("btn ghost", "Cancelar");
+  row.append(btnSalvar, btnCancelar);
+  editar.append(ta, row);
+  card.appendChild(editar);
+
   function fechar() { ver.hidden = false; editar.hidden = true; btnEditar.hidden = false; }
   btnEditar.onclick = () => {
     ta.value = textoAtual().trim() ? textoAtual() : (textoInicial ? textoInicial() : "");
@@ -778,8 +643,6 @@ function criarCartaoTexto(container, { titulo, exemplo, ler, salvar, telefones, 
     catch { toast("Não foi possível salvar. Tente de novo."); }
     finally { btnSalvar.disabled = false; }
   };
-  atualizadores.push(atualizar);
-  atualizar();
 }
 function renderCartoes() { atualizadores.forEach(f => f()); }
 
@@ -790,174 +653,8 @@ function textosAntigosVisitas() {
     .filter(Boolean).join("\n\n");
 }
 
-function montarCartoes() {
-  // Aba Visitas: cartão curto "Como funcionam as visitas" (config/visitas.resumo)
-  criarCartaoTexto($("visitasResumo"), {
-    titulo: "Como funcionam as visitas",
-    exemplo: "Ex.: até 2 pessoas por vez, levar documento com foto, entrada pela recepção B.",
-    ler: () => visitas.resumo, salvar: texto => api.salvarSecao("visitas", "resumo", texto),
-    textoInicial: textosAntigosVisitas
-  });
-  // Aba Cuidados: primeiro o texto já existente em config/cuidados
-  criarCartaoTexto($("painel-cuidados"), {
-    titulo: "Observações gerais",
-    exemplo: "Ex.: o que observar, recados para quem for cuidar",
-    ler: () => cuidados, salvar: texto => api.salvarCuidados(texto)
-  });
-  SECOES_CUIDADOS.forEach(s => criarCartaoTexto($("painel-cuidados"), {
-    ...s, ler: () => cuidadosSecoes[s.campo], salvar: texto => api.salvarSecao("cuidadosSecoes", s.campo, texto)
-  }));
-}
-
 /* ==========================================================
-   ESCALA: desenho dos dias e turnos
-   ========================================================== */
-function infoDia(chave) {
-  const dia = slots[`${chave}_dia`];
-  const ocupados = TURNOS.filter(t => slots[`${chave}_${t.id}`]).length;
-  const livres = dia ? 0 : TURNOS.length - ocupados;
-  return { dia, ocupados, livres };
-}
-
-// Cabeçalho do cartão do dia (nome, data, selo HOJE e selo de status)
-function cabecalhoDia(data, chave, selo) {
-  const head = el("div", "dia-head");
-  const titulo = el("div");
-  titulo.appendChild(el("b", null, nomeDia(data)));
-  titulo.appendChild(el("span", "data", diaMes(data)));
-  if (chave === hojeChave()) titulo.appendChild(el("span", "tag-hoje", "HOJE"));
-  head.appendChild(titulo);
-  if (selo) head.appendChild(selo);
-  return head;
-}
-function cartaoDia(chave) {
-  const hoje = hojeChave();
-  return el("article", "card dia" + (chave === hoje ? " hoje" : "") + (chave < hoje ? " passado" : ""));
-}
-
-function criarSlot(chave, data, turno) {
-  const id = `${chave}_${turno.id}`;
-  const s = slots[id];
-  const b = el("button", "slot " + (s ? "ocupado" : "livre") + (s && ehMeu(s.nome) ? " meu" : "") + (turno.id === "dia" ? " dia-todo" : ""));
-  b.type = "button";
-  b.appendChild(el("span", "nome-turno", rotuloTurno(turno)));
-  if (s) {
-    const quem = el("span", "quem");
-    quem.appendChild(el("span", null, s.nome + (ehMeu(s.nome) ? " (você)" : "")));
-    if (temHorario(s.horario)) quem.appendChild(el("span", "horario", `· ${s.horario.inicio} – ${s.horario.fim}`));
-    b.appendChild(quem);
-  } else {
-    b.appendChild(el("span", "quem", "Disponível · toque para ficar"));
-  }
-  if (s && s.obs) b.appendChild(el("span", "obs", s.obs));
-  b.onclick = () => abrirModal(id, data, turno);
-  return b;
-}
-
-function renderDias() {
-  const cont = $("dias");
-  cont.textContent = "";
-  const dias = diasVisiveis(vista);
-  $("tituloSemana").textContent = tituloVista(vista, dias);
-
-  const soLivres = $("soLivres").checked;
-  let livresSemana = 0, mostrados = 0;
-
-  for (const data of dias) {
-    const chave = chaveData(data);
-    const info = infoDia(chave);
-    livresSemana += info.livres;
-    if (soLivres && info.livres === 0) continue;
-    mostrados++;
-
-    const card = cartaoDia(chave);
-    card.appendChild(cabecalhoDia(data, chave, info.livres === 0
-      ? el("span", "badge ok", "✅ Dia coberto")
-      : el("span", "badge falta", info.livres === 1 ? "⚠️ 1 turno livre" : `⚠️ ${info.livres} turnos livres`)));
-
-    const grade = el("div", "turnos");
-    if (info.dia) {
-      grade.appendChild(criarSlot(chave, data, DIA_TODO));
-    } else {
-      TURNOS.forEach(t => grade.appendChild(criarSlot(chave, data, t)));
-    }
-    card.appendChild(grade);
-
-    // "Dia inteiro" só aparece se nenhum turno do dia foi pego
-    if (!info.dia && info.ocupados === 0) {
-      const b = el("button", "slot opcao-dia", "Ou fique o dia inteiro");
-      b.type = "button";
-      b.onclick = () => abrirModal(`${chave}_dia`, data, DIA_TODO);
-      card.appendChild(b);
-    }
-    cont.appendChild(card);
-  }
-
-  if (mostrados === 0) cont.appendChild(el("p", "vazio-lista", "Todos os dias exibidos estão cobertos."));
-  $("resumoSemana").textContent = livresSemana === 0 ? "Todos os turnos cobertos"
-    : livresSemana === 1 ? "1 turno livre nestes dias" : `${livresSemana} turnos livres nestes dias`;
-}
-
-/* ==========================================================
-   JANELA DO TURNO (pegar, editar, liberar)
-   ========================================================== */
-function abrirModal(id, data, turno) {
-  slotAberto = id;
-  const s = slots[id];
-  $("modalTitulo").textContent = rotuloTurno(turno);
-  $("modalSub").textContent = `${nomeDia(data)}, ${diaMes(data)}`;
-  $("inputNome").value = s ? s.nome : meuNome();
-  $("inputObs").value = s ? (s.obs || "") : "";
-  // Registros antigos sem horário: campos vêm vazios
-  $("inputInicio").value = s && temHorario(s.horario) ? s.horario.inicio : "";
-  $("inputFim").value = s && temHorario(s.horario) ? s.horario.fim : "";
-  $("btnConfirmar").textContent = s ? "Salvar alterações" : "Ficar com este turno";
-  $("btnLiberar").hidden = !s;
-  $("btnLiberar").textContent = "Liberar este turno";
-  $("btnLiberar").dataset.confirmar = "";
-  $("overlay").hidden = false;
-  if (!s) setTimeout(() => (meuNome() ? $("inputInicio") : $("inputNome")).focus(), 50);
-}
-function fecharModal() { $("overlay").hidden = true; slotAberto = null; }
-$("btnFechar").onclick = fecharModal;
-$("overlay").addEventListener("click", e => { if (e.target.id === "overlay") fecharModal(); });
-
-$("btnConfirmar").onclick = async () => {
-  const nome = $("inputNome").value.trim();
-  if (!nome) { $("inputNome").focus(); toast("Digite seu nome."); return; }
-  const inicio = $("inputInicio").value, fim = $("inputFim").value;
-  if (!inicio) { $("inputInicio").focus(); toast("Coloque a partir de que horas você vai ficar."); return; }
-  if (!fim) { $("inputFim").focus(); toast("Coloque até que horas você vai ficar."); return; }
-  const id = slotAberto;
-  localStorage.setItem("meuNome", nome);
-  const b = $("btnConfirmar"); b.disabled = true;
-  try {
-    await api.salvarSlot(id, { nome, obs: $("inputObs").value.trim(), horario: { inicio, fim }, em: Date.now() });
-    fecharModal(); toast("Turno confirmado. Obrigado!");
-  } catch { toast("Não foi possível salvar. Tente de novo."); }
-  finally { b.disabled = false; }
-};
-$("btnLiberar").onclick = async () => {
-  const b = $("btnLiberar");
-  // Dois toques para liberar (sem confirm())
-  if (!b.dataset.confirmar) { b.dataset.confirmar = "1"; b.textContent = "Toque de novo para confirmar"; return; }
-  try { await api.apagarSlot(slotAberto); fecharModal(); toast("Turno liberado."); }
-  catch { toast("Não foi possível liberar. Tente de novo."); }
-};
-
-/* ==========================================================
-   BOTÕES DE NAVEGAÇÃO DA ESCALA
-   ========================================================== */
-$("btnAnterior").onclick = () => { vista = moverVista(vista, -1); renderDias(); rolarParaAbas(); };
-$("btnProxima").onclick = () => { vista = moverVista(vista, 1); renderDias(); rolarParaAbas(); };
-$("btnHoje").onclick = () => {
-  vista = 0; renderDias();
-  const h = $("dias").querySelector(".dia.hoje"); if (h) h.scrollIntoView({ behavior: "smooth", block: "center" });
-};
-$("soLivres").onchange = renderDias;
-
-/* ==========================================================
-   VISITAS: horários configuráveis (config/visitasHorarios)
+   VISITAS: horários (config/visitasHorarios)
    ========================================================== */
 // Faixas válidas, ordenadas pelo início
 function faixasAtuais() {
@@ -981,70 +678,9 @@ function renderHorarios() {
   $("horariosVazio").hidden = faixas.length > 0;
 }
 
-// Editor: trabalha num rascunho e só grava ao tocar em Salvar
-let rascunhoFaixas = [];
-function desenharEditorFaixas() {
-  const cont = $("horariosLinhas");
-  cont.textContent = "";
-  if (rascunhoFaixas.length === 0) cont.appendChild(el("p", "texto-livre vazio", "Nenhum horário. Toque em + Adicionar horário."));
-  rascunhoFaixas.forEach((f, i) => {
-    const box = el("div", "editor-faixa");
-    const linha = el("div", "linha");
-    const campoHora = (rotulo, chave) => {
-      const lb = el("label", null, rotulo);
-      const inp = el("input"); inp.type = "time"; inp.value = f[chave] || "";
-      inp.oninput = () => { f[chave] = inp.value; };
-      lb.appendChild(inp); return lb;
-    };
-    linha.append(campoHora("Início", "inicio"), campoHora("Fim", "fim"));
-    const lbMax = el("label", null, "Máx. de pessoas");
-    const sel = el("select");
-    for (let n = 1; n <= 10; n++) { const o = el("option", null, String(n)); o.value = String(n); sel.appendChild(o); }
-    sel.value = String(f.max || 2);
-    sel.onchange = () => { f.max = Number(sel.value); };
-    lbMax.appendChild(sel);
-    const rem = el("button", "btn perigo remover", "Remover"); rem.type = "button";
-    rem.onclick = () => { rascunhoFaixas.splice(i, 1); desenharEditorFaixas(); };
-    const linha2 = el("div", "linha");
-    linha2.append(lbMax, rem);
-    box.append(linha, linha2);
-    cont.appendChild(box);
-  });
-}
-function fecharEditorHorarios() {
-  $("horariosVer").hidden = false; $("horariosEditar").hidden = true; $("btnAlterarHorarios").hidden = false;
-}
-$("btnAlterarHorarios").onclick = () => {
-  // Copia as faixas atuais (o id de cada faixa é mantido)
-  rascunhoFaixas = faixasAtuais().map(f => ({ id: f.id, inicio: f.inicio, fim: f.fim, max: f.max }));
-  desenharEditorFaixas();
-  $("horariosVer").hidden = true; $("horariosEditar").hidden = false; $("btnAlterarHorarios").hidden = true;
-};
-$("btnAddFaixa").onclick = () => {
-  rascunhoFaixas.push({ id: novoId("f"), inicio: "", fim: "", max: 2 });
-  desenharEditorFaixas();
-  const inputs = $("horariosLinhas").querySelectorAll("input[type=time]");
-  if (inputs.length) inputs[inputs.length - 2].focus();
-};
-$("btnCancelarHorarios").onclick = fecharEditorHorarios;
-$("btnSalvarHorarios").onclick = async () => {
-  for (const f of rascunhoFaixas) {
-    if (!f.inicio || !f.fim) { toast("Preencha início e fim de todos os horários."); return; }
-    if (f.fim <= f.inicio) { toast("O fim precisa ser depois do início."); return; }
-  }
-  const faixas = rascunhoFaixas
-    .map(f => ({ id: f.id, inicio: f.inicio, fim: f.fim, max: Math.min(10, Math.max(1, Number(f.max) || 1)) }))
-    .sort((a, b) => a.inicio.localeCompare(b.inicio));
-  const b = $("btnSalvarHorarios"); b.disabled = true;
-  try { await api.salvarHorarios(faixas); fecharEditorHorarios(); toast("Horários salvos."); }
-  catch { toast("Não foi possível salvar. Tente de novo."); }
-  finally { b.disabled = false; }
-};
-
 /* ==========================================================
    VISITAS: escala por dia (config/visitasDia_AAAA-MM-DD)
    ========================================================== */
-// Lista de reservas de um dia, com o id junto
 function reservasDoDia(chave, fonte) {
   const r = fonte || (visitasDia[chave] && visitasDia[chave].reservas) || {};
   return Object.entries(r)
@@ -1054,11 +690,9 @@ function reservasDoDia(chave, fonte) {
 }
 // A reserva pertence à faixa se o id bate E o horário guardado é o mesmo
 const daFaixa = (r, f) => r.faixaId === f.id && r.inicio === f.inicio && r.fim === f.fim;
-// Pessoas já marcadas numa faixa (ignorando uma reserva, ao editar)
 const ocupadas = (lista, f, ignorarId) =>
   lista.filter(r => daFaixa(r, f) && r.id !== ignorarId).reduce((s, r) => s + r.pessoas, 0);
 
-// Monta a análise do dia: faixas com reservas e o grupo "Outros horários"
 function analisarDia(chave) {
   const lista = reservasDoDia(chave);
   const faixas = faixasAtuais().map(f => {
@@ -1070,11 +704,28 @@ function analisarDia(chave) {
   return { faixas, outras };
 }
 const nomeReserva = r => r.nome + (r.pessoas > 1 ? ` (${textoPessoas(r.pessoas)})` : "") + (ehMeu(r.nome) ? " (você)" : "");
-function botaoReserva(r, abrir) {
-  const b = el("button", "nome-visita" + (ehMeu(r.nome) ? " meu" : ""), nomeReserva(r));
-  b.type = "button";
+// Nome de quem marcou: tocável só se este aparelho puder editar a reserva
+function itemReserva(r, abrir) {
+  const meu = ehMeu(r.nome) ? " meu" : "";
+  if (!podeEditarVisita(r.id)) return el("span", "nome-visita fixo" + meu, nomeReserva(r));
+  const b = botao("nome-visita" + meu, nomeReserva(r));
   b.onclick = abrir;
   return b;
+}
+
+function cabecalhoDia(data, chave, selo) {
+  const head = el("div", "dia-head");
+  const titulo = el("div");
+  titulo.appendChild(el("b", null, nomeDia(data)));
+  titulo.appendChild(el("span", "data", diaMes(data)));
+  if (chave === hojeChave()) titulo.appendChild(el("span", "tag-hoje", "HOJE"));
+  head.appendChild(titulo);
+  if (selo) head.appendChild(selo);
+  return head;
+}
+function cartaoDia(chave) {
+  const hoje = hojeChave();
+  return el("article", "card dia" + (chave === hoje ? " hoje" : "") + (chave < hoje ? " passado" : ""));
 }
 
 function renderVisitas() {
@@ -1110,10 +761,10 @@ function renderVisitas() {
       linha.appendChild(topo);
       if (x.reservas.length) {
         const nomes = el("div", "faixa-nomes");
-        x.reservas.forEach(r => nomes.appendChild(botaoReserva(r, () => abrirVisita(chave, data, f, r))));
+        x.reservas.forEach(r => nomes.appendChild(itemReserva(r, () => abrirVisita(chave, data, f, r))));
         linha.appendChild(nomes);
       }
-      const marcar = el("button", "btn largo", "Marcar visita"); marcar.type = "button";
+      const marcar = botao("btn largo", "Marcar visita");
       marcar.disabled = x.livres === 0;
       marcar.onclick = () => abrirVisita(chave, data, f, null);
       linha.appendChild(marcar);
@@ -1129,7 +780,7 @@ function renderVisitas() {
         const linha = el("div", "faixa");
         const topo = el("div", "faixa-topo"); topo.appendChild(el("b", null, k)); linha.appendChild(topo);
         const nomes = el("div", "faixa-nomes");
-        grupos[k].forEach(r => nomes.appendChild(botaoReserva(r, () => abrirVisita(chave, data, null, r))));
+        grupos[k].forEach(r => nomes.appendChild(itemReserva(r, () => abrirVisita(chave, data, null, r))));
         linha.appendChild(nomes);
         card.appendChild(linha);
       });
@@ -1140,21 +791,14 @@ function renderVisitas() {
     : vagasPeriodo === 1 ? "1 vaga nestes dias" : `${vagasPeriodo} vagas nestes dias`;
 }
 
-// Navegação das Visitas (estado próprio)
-$("vAnterior").onclick = () => { vistaVisitas = moverVista(vistaVisitas, -1); renderVisitas(); rolarParaAbas(); };
-$("vProxima").onclick = () => { vistaVisitas = moverVista(vistaVisitas, 1); renderVisitas(); rolarParaAbas(); };
-$("vHoje").onclick = () => {
-  vistaVisitas = 0; renderVisitas();
-  const h = $("visitasDias").querySelector(".dia.hoje"); if (h) h.scrollIntoView({ behavior: "smooth", block: "center" });
-};
-
 /* ==========================================================
    JANELA DA VISITA (marcar, editar, cancelar)
    ========================================================== */
 function abrirVisita(chave, data, faixa, reserva) {
+  if (reserva && !podeEditarVisita(reserva.id)) return; // visita de outra pessoa: não faz nada
   const inicio = reserva ? reserva.inicio : faixa.inicio;
   const fim = reserva ? reserva.fim : faixa.fim;
-  visitaAberta = { dia: chave, faixa, id: reserva ? reserva.id : null, pessoasAntes: reserva ? reserva.pessoas : 0, inicio, fim };
+  visitaAberta = { dia: chave, faixa, id: reserva ? reserva.id : null, pessoasAntes: reserva ? reserva.pessoas : 0, faixaIdAntes: reserva ? reserva.faixaId : null, inicio, fim };
   $("visitaTitulo").textContent = reserva ? "Editar visita" : "Marcar visita";
   $("visitaSub").textContent = `${nomeDia(data)}, ${diaMes(data)} · ${inicio || "?"} – ${fim || "?"}`;
   $("visitaNome").value = reserva ? reserva.nome : meuNome();
@@ -1175,51 +819,84 @@ function abrirVisita(chave, data, faixa, reserva) {
   if (!reserva && !meuNome()) setTimeout(() => $("visitaNome").focus(), 50);
 }
 function fecharVisita() { $("overlayVisita").hidden = true; visitaAberta = null; }
-$("btnVisitaFechar").onclick = fecharVisita;
-$("overlayVisita").addEventListener("click", e => { if (e.target.id === "overlayVisita") fecharVisita(); });
 
-$("btnVisitaConfirmar").onclick = async () => {
-  const v = visitaAberta; if (!v) return;
-  const nome = $("visitaNome").value.trim();
-  if (!nome) { $("visitaNome").focus(); toast("Digite seu nome."); return; }
-  const pessoas = Number($("visitaPessoas").value) || 1;
-  localStorage.setItem("meuNome", nome);
-  const id = v.id || novoId("r");
-  const dados = { nome, pessoas, obs: $("visitaObs").value.trim(), faixaId: v.faixa ? v.faixa.id : null, inicio: v.inicio, fim: v.fim, em: Date.now() };
-  if (v.id && !v.faixa) dados.faixaId = (reservasDoDia(v.dia).find(r => r.id === v.id) || {}).faixaId || null;
-  // Confere de novo a vaga com os dados mais recentes (dentro da transação)
-  const conferir = reservasAtuais => {
-    if (!v.faixa) return; // reserva de horário antigo: só edita, sem aumentar pessoas
-    const outras = ocupadas(reservasDoDia(v.dia, reservasAtuais), v.faixa, id);
-    const aumentou = pessoas > v.pessoasAntes;
-    if (outras + pessoas > v.faixa.max && (!v.id || aumentou)) throw new Lotado();
+function ligarVisitas() {
+  $("btnVisitaFechar").onclick = fecharVisita;
+  $("overlayVisita").addEventListener("click", e => { if (e.target.id === "overlayVisita") fecharVisita(); });
+
+  $("btnVisitaConfirmar").onclick = async () => {
+    const v = visitaAberta; if (!v) return;
+    const nome = $("visitaNome").value.trim();
+    if (!nome) { $("visitaNome").focus(); toast("Digite seu nome."); return; }
+    const pessoas = Number($("visitaPessoas").value) || 1;
+    localStorage.setItem("meuNome", nome);
+    const id = v.id || novoId("r");
+    const dados = { nome, pessoas, obs: $("visitaObs").value.trim(), faixaId: v.faixa ? v.faixa.id : (v.faixaIdAntes || null), inicio: v.inicio, fim: v.fim, em: Date.now() };
+    // Confere de novo a vaga com os dados mais recentes (dentro da transação)
+    const conferir = reservasAtuais => {
+      if (!v.faixa) return; // reserva de horário antigo: só edita, sem aumentar pessoas
+      const outras = ocupadas(reservasDoDia(v.dia, reservasAtuais), v.faixa, id);
+      if (outras + pessoas > v.faixa.max && (!v.id || pessoas > v.pessoasAntes)) throw new Lotado();
+    };
+    const b = $("btnVisitaConfirmar"); b.disabled = true;
+    try {
+      await api.salvarReserva(v.dia, id, dados, conferir);
+      if (!v.id) guardarMinhaVisita(id);
+      fecharVisita(); renderVisitas();
+      toast(v.id ? "Visita atualizada." : "Visita marcada. Obrigado!");
+    } catch (e) {
+      toast(e instanceof Lotado ? "Esse horário acabou de lotar." : "Não foi possível salvar. Tente de novo.");
+    } finally { b.disabled = false; }
   };
-  const b = $("btnVisitaConfirmar"); b.disabled = true;
-  try {
-    await api.salvarReserva(v.dia, id, dados, conferir);
-    fecharVisita(); toast(v.id ? "Visita atualizada." : "Visita marcada. Obrigado!");
-  } catch (e) {
-    toast(e instanceof Lotado ? "Esse horário acabou de lotar." : "Não foi possível salvar. Tente de novo.");
-  } finally { b.disabled = false; }
-};
-$("btnVisitaRemover").onclick = async () => {
-  const b = $("btnVisitaRemover");
-  // Dois toques para cancelar (sem confirm())
-  if (!b.dataset.confirmar) { b.dataset.confirmar = "1"; b.textContent = "Toque de novo para confirmar"; return; }
-  const v = visitaAberta; if (!v || !v.id) return;
-  try { await api.removerReserva(v.dia, v.id); fecharVisita(); toast("Visita cancelada."); }
-  catch { toast("Não foi possível cancelar. Tente de novo."); }
-};
+  $("btnVisitaRemover").onclick = async () => {
+    const b = $("btnVisitaRemover");
+    // Dois toques para cancelar (sem confirm())
+    if (!b.dataset.confirmar) { b.dataset.confirmar = "1"; b.textContent = "Toque de novo para confirmar"; return; }
+    const v = visitaAberta; if (!v || !v.id) return;
+    try { await api.removerReserva(v.dia, v.id); esquecerMinhaVisita(v.id); fecharVisita(); toast("Visita cancelada."); }
+    catch { toast("Não foi possível cancelar. Tente de novo."); }
+  };
 
-// Esc fecha qualquer janela aberta
-document.addEventListener("keydown", e => {
-  if (e.key !== "Escape") return;
-  if (!$("overlay").hidden) fecharModal();
-  if (!$("overlayVisita").hidden) fecharVisita();
-});
+  // Navegação das Visitas (estado próprio)
+  $("vAnterior").onclick = () => { vistaVisitas = moverVista(vistaVisitas, -1); renderVisitas(); rolarParaConteudo(); };
+  $("vProxima").onclick = () => { vistaVisitas = moverVista(vistaVisitas, 1); renderVisitas(); rolarParaConteudo(); };
+  $("vHoje").onclick = () => {
+    vistaVisitas = 0; renderVisitas();
+    const h = $("visitasDias").querySelector(".dia.hoje"); if (h) h.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  // Visitas no WhatsApp (dias que estão na tela)
+  $("btnVisitasTexto").onclick = () => {
+    const linhas = [`*Visitas da Ni*`, $("vTitulo").textContent, ""];
+    const curto = r => r.nome + (r.pessoas > 1 ? ` (${r.pessoas})` : "");
+    for (const data of diasVisiveis(vistaVisitas)) {
+      const chave = chaveData(data);
+      const { faixas, outras } = analisarDia(chave);
+      linhas.push(`*${nomeDiaCurto(data)} ${diaMes(data)}*`);
+      if (!faixas.length && !outras.length) linhas.push("Sem horários");
+      faixas.forEach(x => {
+        const h = `${x.faixa.inicio}–${x.faixa.fim}`;
+        const vagas = x.livres === 1 ? "1 vaga" : `${x.livres} vagas`;
+        if (!x.reservas.length) linhas.push(`${h}: livre (${vagas})`);
+        else linhas.push(`${h}: ${x.reservas.map(curto).join(", ")} — ${x.livres === 0 ? "lotado" : vagas}`);
+      });
+      outras.forEach(r => linhas.push(`${r.inicio || "?"}–${r.fim || "?"}: ${curto(r)}`));
+      linhas.push("");
+    }
+    if (temLink()) linhas.push(`Para marcar uma visita: ${linkBase()}`);
+    compartilhar(linhas.join("\n"), "Visitas da Ni");
+  };
+}
+
+// Volta para o início do conteúdo se a pessoa rolou para baixo
+function rolarParaConteudo() {
+  const alvo = $("abas") || $("painel-visitas");
+  const topo = alvo.getBoundingClientRect().top + window.scrollY;
+  if (window.scrollY > topo) window.scrollTo({ top: topo });
+}
 
 /* ==========================================================
-   COMPARTILHAR (link e textos para o WhatsApp)
+   COMPARTILHAR
    ========================================================== */
 function copiarSemClipboard(texto) {
   const ta = el("textarea"); ta.value = texto; ta.setAttribute("readonly", "");
@@ -1234,60 +911,503 @@ async function compartilhar(texto, titulo) {
   try { await navigator.clipboard.writeText(texto); toast("Copiado! É só colar no WhatsApp."); return; } catch { /* tenta o método antigo */ }
   toast(copiarSemClipboard(texto) ? "Copiado! É só colar no WhatsApp." : "Não consegui copiar. Tente de novo.");
 }
-const linkApp = () => location.href.split("#")[0];
 const temLink = () => /^https?:/.test(location.href);
 
+// "Enviar link": sempre o link público, sem código
 $("btnCompartilhar").onclick = () =>
-  compartilhar(`Cuidados da Ni\nEscala, visitas e cuidados:\n${linkApp()}`, "Cuidados da Ni");
+  compartilhar(`Visitas da Ni\nMarque aqui o seu horário de visita:\n${linkBase()}`, "Visitas da Ni");
 
-// Escala no WhatsApp (só os ícones dos turnos)
+/* ==========================================================
+   ENTRADA ESCONDIDA: 5 toques no título em até 3 segundos
+   ========================================================== */
+function abrirJanelaCodigo() {
+  if ($("overlayCodigo")) return;
+  const ov = el("div", "overlay"); ov.id = "overlayCodigo";
+  const m = el("div", "modal"); m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+  const lb = el("label", null, "Código"); lb.htmlFor = "inCodigo";
+  const inp = el("input"); inp.type = "text"; inp.id = "inCodigo";
+  inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "none"); inp.spellcheck = false;
+  const row = el("div", "row");
+  const entrar = botao("btn", "Entrar");
+  const cancelar = botao("btn ghost", "Cancelar");
+  row.append(entrar, cancelar);
+  m.append(lb, inp, row); ov.appendChild(m); document.body.appendChild(ov);
+  const fechar = () => ov.remove();
+  cancelar.onclick = fechar;
+  ov.addEventListener("click", e => { if (e.target === ov) fechar(); });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") entrar.click(); if (e.key === "Escape") fechar(); });
+  entrar.onclick = () => {
+    if (inp.value.trim().toLowerCase() === CODIGO_FAMILIA.toLowerCase()) {
+      localStorage.setItem("acessoFamilia", CODIGO_FAMILIA);
+      location.replace(linkBase()); // recarrega já no novo modo
+    } else {
+      toast("Código incorreto");
+    }
+  };
+  setTimeout(() => inp.focus(), 50);
+}
+function ligarToquesNoTitulo() {
+  let toques = [];
+  $("tituloApp").addEventListener("click", () => {
+    const agora = Date.now();
+    toques = toques.filter(t => agora - t < 3000);
+    toques.push(agora);
+    if (toques.length >= 5) { toques = []; abrirJanelaCodigo(); }
+  });
+}
+
+/* ==========================================================
+   ÁREA DA FAMÍLIA
+   Tudo abaixo só é montado quando ehFamilia() é verdadeiro.
+   ========================================================== */
+function montarFamilia() {
+  // --- Cabeçalho ---
+  $("subtitulo").textContent = "Escala, visitas e cuidados em um só lugar.";
+  const acoes = $("acoesTopo");
+  const bEscala = botao(null, "Enviar escala no WhatsApp"); bEscala.id = "btnEscalaTexto";
+  const bLink = botao(null, "Enviar link da família"); bLink.id = "btnLinkFamilia";
+  acoes.append(bEscala, bLink);
+  acoes.after(el("p", "nota", "Envie só para quem vai ajudar nos cuidados."));
+
+  // --- "Onde ela está", abas e escala (antes das visitas) ---
+  const painelVisitas = $("painel-visitas");
+  painelVisitas.insertAdjacentHTML("beforebegin", `
+  <section class="card destaque" id="localCard">
+    <div class="card-head">
+      <h2>Onde ela está</h2>
+      <button id="btnEditarLocal" class="btn-link" type="button">Editar</button>
+    </div>
+    <div id="localVer">
+      <dl id="localLista" class="lista-def"></dl>
+      <div id="localVazio" class="texto-livre vazio" hidden>Ainda não informado. Toque em Editar.</div>
+      <div id="localObs" class="nota-caixa" hidden></div>
+      <small id="localAtualizado" class="atualizado"></small>
+    </div>
+    <div id="localEditar" hidden>
+      <label class="campo" for="inLocal">Local / hospital</label>
+      <input type="text" id="inLocal" maxlength="120" placeholder="Ex.: Hospital São Lucas">
+      <label class="campo" for="inLeito">Leito</label>
+      <input type="text" id="inLeito" maxlength="40" placeholder="Ex.: 12B">
+      <label class="campo" for="inAcomodacao">Acomodação / quarto</label>
+      <input type="text" id="inAcomodacao" maxlength="80" placeholder="Ex.: Quarto 305, 3º andar">
+      <label class="campo" for="inLocalObs">Observação <small>(opcional)</small></label>
+      <input type="text" id="inLocalObs" maxlength="160" placeholder="Ex.: Entrar pela recepção B">
+      <div class="row">
+        <button id="btnSalvarLocal" class="btn" type="button">Salvar</button>
+        <button id="btnCancelarLocal" class="btn ghost" type="button">Cancelar</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="abas" id="abas" aria-label="Seções do app">
+    <div class="abas-lista" role="tablist">
+      <button class="aba" role="tab" type="button" id="aba-escala" data-aba="escala" aria-controls="painel-escala"><span class="em">🗓️</span>Escala</button>
+      <button class="aba" role="tab" type="button" id="aba-visitas" data-aba="visitas" aria-controls="painel-visitas"><span class="em">❤️</span>Visitas</button>
+      <button class="aba" role="tab" type="button" id="aba-cuidados" data-aba="cuidados" aria-controls="painel-cuidados"><span class="em">📋</span>Cuidados</button>
+    </div>
+  </nav>
+
+  <section id="painel-escala" class="painel" role="tabpanel" aria-labelledby="aba-escala">
+    <div class="nav-semana">
+      <button id="btnAnterior" type="button" aria-label="Dias anteriores">‹</button>
+      <div class="meio">
+        <strong id="tituloSemana"></strong>
+        <small id="resumoSemana"></small>
+      </div>
+      <button id="btnProxima" type="button" aria-label="Próximos dias">›</button>
+    </div>
+    <div class="filtros">
+      <button id="btnHoje" class="chip" type="button">Hoje</button>
+      <label class="chip"><input type="checkbox" id="soLivres"> Só dias com vaga</label>
+    </div>
+    <main id="dias"></main>
+    <p class="dica">Toque em um turno para ficar com ele, editar ou liberar.</p>
+  </section>`);
+  painelVisitas.setAttribute("role", "tabpanel");
+  painelVisitas.setAttribute("aria-labelledby", "aba-visitas");
+
+  // --- Aba Cuidados (depois das visitas) ---
+  painelVisitas.insertAdjacentHTML("afterend",
+    `<section id="painel-cuidados" class="painel" role="tabpanel" aria-labelledby="aba-cuidados" hidden></section>`);
+
+  // --- Editor dos horários de visita ---
+  const bAlterar = botao("btn-link", "Alterar horários"); bAlterar.id = "btnAlterarHorarios";
+  $("horariosHead").appendChild(bAlterar);
+  $("horariosVazio").textContent = "Nenhum horário de visita cadastrado ainda. Toque em Alterar horários.";
+  $("horariosCard").insertAdjacentHTML("beforeend", `
+    <div id="horariosEditar" hidden>
+      <div id="horariosLinhas"></div>
+      <button id="btnAddFaixa" class="btn ghost largo" type="button" style="margin-top:12px">+ Adicionar horário</button>
+      <div class="row">
+        <button id="btnSalvarHorarios" class="btn" type="button" style="flex:1">Salvar</button>
+        <button id="btnCancelarHorarios" class="btn ghost" type="button" style="flex:1">Cancelar</button>
+      </div>
+    </div>`);
+
+  // --- Janela do turno ---
+  document.body.insertAdjacentHTML("beforeend", `
+  <div id="overlay" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <h3 id="modalTitulo"></h3>
+      <div id="modalSub" class="sub"></div>
+      <label for="inputNome">Seu nome</label>
+      <input type="text" id="inputNome" autocomplete="name" maxlength="40" placeholder="Digite seu nome">
+      <div class="horario-box">
+        <div class="titulo">Horário que vou ficar</div>
+        <div class="horas">
+          <label>Das<input type="time" id="inputInicio"></label>
+          <label>Até<input type="time" id="inputFim"></label>
+        </div>
+      </div>
+      <label for="inputObs">Observação (opcional)</label>
+      <textarea id="inputObs" rows="3" maxlength="300" placeholder="Ex.: levo almoço"></textarea>
+      <div class="row">
+        <button id="btnConfirmar" class="btn" type="button">Confirmar</button>
+        <button id="btnFechar" class="btn ghost" type="button">Cancelar</button>
+      </div>
+      <div class="row">
+        <button id="btnLiberar" class="btn perigo" type="button" hidden style="flex:1">Liberar este turno</button>
+      </div>
+    </div>
+  </div>`);
+
+  // --- Rodapé: sair do acesso (dois toques) ---
+  const sair = botao("link-discreto", "Sair do acesso da família neste aparelho");
+  sair.onclick = () => {
+    if (!sair.dataset.confirmar) { sair.dataset.confirmar = "1"; sair.textContent = "Toque de novo para sair"; return; }
+    localStorage.removeItem("acessoFamilia");
+    location.replace(linkBase()); // recarrega no modo público
+  };
+  $("rodape").appendChild(sair);
+
+  ligarAbas();
+  ligarLocal();
+  ligarEscala();
+  ligarEditorHorarios();
+  bLink.onclick = () => compartilhar(
+    `Cuidados da Ni — link da família (escala, visitas e cuidados):\n${linkBase()}?acesso=${encodeURIComponent(CODIGO_FAMILIA)}`, "Cuidados da Ni");
+}
+
+/* ---------- Abas (hash: #escala, #visitas, #cuidados) ---------- */
+let abaAtual = null;
+function abaDoHash() {
+  const h = (location.hash || "").replace("#", "").toLowerCase();
+  return ABAS.includes(h) ? h : "escala";
+}
+function mostrarAba(nome, { gravarHash = true, animar = true } = {}) {
+  if (!ABAS.includes(nome)) nome = "escala";
+  const mudou = nome !== abaAtual;
+  abaAtual = nome;
+  ABAS.forEach(a => {
+    const ativa = a === nome;
+    $("aba-" + a).setAttribute("aria-selected", ativa ? "true" : "false");
+    $("aba-" + a).tabIndex = ativa ? 0 : -1;
+    const p = $("painel-" + a);
+    p.hidden = !ativa;
+    p.classList.remove("entrando");
+    if (ativa && mudou && animar) { void p.offsetWidth; p.classList.add("entrando"); }
+  });
+  if (gravarHash && location.hash !== "#" + nome) history.replaceState(null, "", "#" + nome);
+}
+function ligarAbas() {
+  document.querySelectorAll(".aba").forEach(b => {
+    b.onclick = () => { mostrarAba(b.dataset.aba); rolarParaConteudo(); };
+  });
+  $("abas").addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const i = ABAS.indexOf(abaAtual);
+    const prox = ABAS[(i + (e.key === "ArrowRight" ? 1 : ABAS.length - 1)) % ABAS.length];
+    mostrarAba(prox); $("aba-" + prox).focus();
+  });
+  window.addEventListener("hashchange", () => mostrarAba(abaDoHash(), { gravarHash: false }));
+}
+
+/* ---------- "Onde ela está" (config/local) ---------- */
+const CAMPOS_LOCAL = [
+  { campo: "local", rotulo: "Local", input: "inLocal" },
+  { campo: "leito", rotulo: "Leito", input: "inLeito" },
+  { campo: "acomodacao", rotulo: "Quarto", input: "inAcomodacao" }
+];
+const valorLocal = c => (typeof local[c] === "string" ? local[c].trim() : "");
+function renderLocal() {
+  const lista = $("localLista");
+  lista.textContent = "";
+  let algum = false;
+  for (const c of CAMPOS_LOCAL) {
+    const v = valorLocal(c.campo);
+    if (!v) continue;
+    algum = true;
+    lista.appendChild(el("dt", null, c.rotulo));
+    lista.appendChild(el("dd", null, v));
+  }
+  const obs = valorLocal("obs");
+  $("localObs").textContent = obs;
+  $("localObs").hidden = !obs;
+  lista.hidden = !algum;
+  $("localVazio").hidden = algum || !!obs;
+  $("localAtualizado").textContent = (algum || obs) ? textoAtualizado(local.em) : "";
+}
+function ligarLocal() {
+  const fechar = () => { $("localVer").hidden = false; $("localEditar").hidden = true; $("btnEditarLocal").hidden = false; };
+  $("btnEditarLocal").onclick = () => {
+    CAMPOS_LOCAL.forEach(c => $(c.input).value = valorLocal(c.campo));
+    $("inLocalObs").value = valorLocal("obs");
+    $("localVer").hidden = true; $("localEditar").hidden = false; $("btnEditarLocal").hidden = true;
+    $("inLocal").focus();
+  };
+  $("btnCancelarLocal").onclick = fechar;
+  $("btnSalvarLocal").onclick = async () => {
+    const b = $("btnSalvarLocal"); b.disabled = true;
+    const dados = {
+      local: $("inLocal").value.trim(),
+      leito: $("inLeito").value.trim(),
+      acomodacao: $("inAcomodacao").value.trim(),
+      obs: $("inLocalObs").value.trim()
+    };
+    try { await api.salvarLocal(dados); fechar(); toast("Salvo."); }
+    catch { toast("Não foi possível salvar. Tente de novo."); }
+    finally { b.disabled = false; }
+  };
+}
+
+/* ---------- Escala de turnos ---------- */
+function infoDia(chave) {
+  const dia = slots[`${chave}_dia`];
+  const ocupados = TURNOS.filter(t => slots[`${chave}_${t.id}`]).length;
+  const livres = dia ? 0 : TURNOS.length - ocupados;
+  return { dia, ocupados, livres };
+}
+function criarSlot(chave, data, turno) {
+  const id = `${chave}_${turno.id}`;
+  const s = slots[id];
+  const b = botao("slot " + (s ? "ocupado" : "livre") + (s && ehMeu(s.nome) ? " meu" : "") + (turno.id === "dia" ? " dia-todo" : ""));
+  b.appendChild(el("span", "nome-turno", rotuloTurno(turno)));
+  if (s) {
+    const quem = el("span", "quem");
+    quem.appendChild(el("span", null, s.nome + (ehMeu(s.nome) ? " (você)" : "")));
+    if (temHorario(s.horario)) quem.appendChild(el("span", "horario", `· ${s.horario.inicio} – ${s.horario.fim}`));
+    b.appendChild(quem);
+  } else {
+    b.appendChild(el("span", "quem", "Disponível · toque para ficar"));
+  }
+  if (s && s.obs) b.appendChild(el("span", "obs", s.obs));
+  b.onclick = () => abrirModal(id, data, turno);
+  return b;
+}
+function renderDias() {
+  const cont = $("dias");
+  cont.textContent = "";
+  const dias = diasVisiveis(vista);
+  $("tituloSemana").textContent = tituloVista(vista, dias);
+  const soLivres = $("soLivres").checked;
+  let livresSemana = 0, mostrados = 0;
+
+  for (const data of dias) {
+    const chave = chaveData(data);
+    const info = infoDia(chave);
+    livresSemana += info.livres;
+    if (soLivres && info.livres === 0) continue;
+    mostrados++;
+
+    const card = cartaoDia(chave);
+    card.appendChild(cabecalhoDia(data, chave, info.livres === 0
+      ? el("span", "badge ok", "✅ Dia coberto")
+      : el("span", "badge falta", info.livres === 1 ? "⚠️ 1 turno livre" : `⚠️ ${info.livres} turnos livres`)));
+
+    const grade = el("div", "turnos");
+    if (info.dia) grade.appendChild(criarSlot(chave, data, DIA_TODO));
+    else TURNOS.forEach(t => grade.appendChild(criarSlot(chave, data, t)));
+    card.appendChild(grade);
+
+    // "Dia inteiro" só aparece se nenhum turno do dia foi pego
+    if (!info.dia && info.ocupados === 0) {
+      const b = botao("slot opcao-dia", "Ou fique o dia inteiro");
+      b.onclick = () => abrirModal(`${chave}_dia`, data, DIA_TODO);
+      card.appendChild(b);
+    }
+    cont.appendChild(card);
+  }
+
+  if (mostrados === 0) cont.appendChild(el("p", "vazio-lista", "Todos os dias exibidos estão cobertos."));
+  $("resumoSemana").textContent = livresSemana === 0 ? "Todos os turnos cobertos"
+    : livresSemana === 1 ? "1 turno livre nestes dias" : `${livresSemana} turnos livres nestes dias`;
+}
+function abrirModal(id, data, turno) {
+  slotAberto = id;
+  const s = slots[id];
+  $("modalTitulo").textContent = rotuloTurno(turno);
+  $("modalSub").textContent = `${nomeDia(data)}, ${diaMes(data)}`;
+  $("inputNome").value = s ? s.nome : meuNome();
+  $("inputObs").value = s ? (s.obs || "") : "";
+  // Registros antigos sem horário: campos vêm vazios
+  $("inputInicio").value = s && temHorario(s.horario) ? s.horario.inicio : "";
+  $("inputFim").value = s && temHorario(s.horario) ? s.horario.fim : "";
+  $("btnConfirmar").textContent = s ? "Salvar alterações" : "Ficar com este turno";
+  $("btnLiberar").hidden = !s;
+  $("btnLiberar").textContent = "Liberar este turno";
+  $("btnLiberar").dataset.confirmar = "";
+  $("overlay").hidden = false;
+  if (!s) setTimeout(() => (meuNome() ? $("inputInicio") : $("inputNome")).focus(), 50);
+}
+function fecharModal() { $("overlay").hidden = true; slotAberto = null; }
 const horarioZap = s => temHorario(s.horario) ? ` (${s.horario.inicio}–${s.horario.fim})` : "";
-$("btnEscalaTexto").onclick = () => {
-  const linhas = [`*Cuidados da Ni*`, $("tituloSemana").textContent, ""];
-  for (const data of diasVisiveis(vista)) {
-    const chave = chaveData(data);
-    linhas.push(`*${nomeDia(data)} ${diaMes(data)}*`);
-    const dia = slots[`${chave}_dia`];
-    if (dia) linhas.push(`Dia inteiro: ${dia.nome}${horarioZap(dia)}`);
-    else TURNOS.forEach(t => { const s = slots[`${chave}_${t.id}`]; linhas.push(`${t.icone} ${t.nome}: ${s ? s.nome + horarioZap(s) : "_livre_"}`); });
-    linhas.push("");
-  }
-  if (temLink()) linhas.push(`Para pegar um turno: ${linkApp()}#escala`);
-  compartilhar(linhas.join("\n"), "Cuidados da Ni");
-};
+function ligarEscala() {
+  $("btnFechar").onclick = fecharModal;
+  $("overlay").addEventListener("click", e => { if (e.target.id === "overlay") fecharModal(); });
+  $("btnConfirmar").onclick = async () => {
+    const nome = $("inputNome").value.trim();
+    if (!nome) { $("inputNome").focus(); toast("Digite seu nome."); return; }
+    const inicio = $("inputInicio").value, fim = $("inputFim").value;
+    if (!inicio) { $("inputInicio").focus(); toast("Coloque a partir de que horas você vai ficar."); return; }
+    if (!fim) { $("inputFim").focus(); toast("Coloque até que horas você vai ficar."); return; }
+    const id = slotAberto;
+    localStorage.setItem("meuNome", nome);
+    const b = $("btnConfirmar"); b.disabled = true;
+    try {
+      await api.salvarSlot(id, { nome, obs: $("inputObs").value.trim(), horario: { inicio, fim }, em: Date.now() });
+      fecharModal(); toast("Turno confirmado. Obrigado!");
+    } catch { toast("Não foi possível salvar. Tente de novo."); }
+    finally { b.disabled = false; }
+  };
+  $("btnLiberar").onclick = async () => {
+    const b = $("btnLiberar");
+    // Dois toques para liberar (sem confirm())
+    if (!b.dataset.confirmar) { b.dataset.confirmar = "1"; b.textContent = "Toque de novo para confirmar"; return; }
+    try { await api.apagarSlot(slotAberto); fecharModal(); toast("Turno liberado."); }
+    catch { toast("Não foi possível liberar. Tente de novo."); }
+  };
+  $("btnAnterior").onclick = () => { vista = moverVista(vista, -1); renderDias(); rolarParaConteudo(); };
+  $("btnProxima").onclick = () => { vista = moverVista(vista, 1); renderDias(); rolarParaConteudo(); };
+  $("btnHoje").onclick = () => {
+    vista = 0; renderDias();
+    const h = $("dias").querySelector(".dia.hoje"); if (h) h.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  $("soLivres").onchange = renderDias;
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("overlay").hidden) fecharModal(); });
 
-// Visitas no WhatsApp (dias que estão na tela da aba Visitas)
-$("btnVisitasTexto").onclick = () => {
-  const linhas = [`*Visitas da Ni*`, $("vTitulo").textContent, ""];
-  const curto = r => r.nome + (r.pessoas > 1 ? ` (${r.pessoas})` : "");
-  for (const data of diasVisiveis(vistaVisitas)) {
-    const chave = chaveData(data);
-    const { faixas, outras } = analisarDia(chave);
-    linhas.push(`*${nomeDiaCurto(data)} ${diaMes(data)}*`);
-    if (!faixas.length && !outras.length) linhas.push("Sem horários");
-    faixas.forEach(x => {
-      const h = `${x.faixa.inicio}–${x.faixa.fim}`;
-      const vagas = x.livres === 1 ? "1 vaga" : `${x.livres} vagas`;
-      if (!x.reservas.length) linhas.push(`${h}: livre (${vagas})`);
-      else linhas.push(`${h}: ${x.reservas.map(curto).join(", ")} — ${x.livres === 0 ? "lotado" : vagas}`);
-    });
-    outras.forEach(r => linhas.push(`${r.inicio || "?"}–${r.fim || "?"}: ${curto(r)}`));
-    linhas.push("");
-  }
-  if (temLink()) linhas.push(`Para marcar uma visita: ${linkApp()}#visitas`);
-  compartilhar(linhas.join("\n"), "Visitas da Ni");
-};
+  // Escala no WhatsApp (só os ícones dos turnos)
+  $("btnEscalaTexto").onclick = () => {
+    const linhas = [`*Cuidados da Ni*`, $("tituloSemana").textContent, ""];
+    for (const data of diasVisiveis(vista)) {
+      const chave = chaveData(data);
+      linhas.push(`*${nomeDia(data)} ${diaMes(data)}*`);
+      const dia = slots[`${chave}_dia`];
+      if (dia) linhas.push(`Dia inteiro: ${dia.nome}${horarioZap(dia)}`);
+      else TURNOS.forEach(t => { const s = slots[`${chave}_${t.id}`]; linhas.push(`${t.icone} ${t.nome}: ${s ? s.nome + horarioZap(s) : "_livre_"}`); });
+      linhas.push("");
+    }
+    if (temLink()) linhas.push(`Para pegar um turno: ${linkBase()}#escala`);
+    compartilhar(linhas.join("\n"), "Cuidados da Ni");
+  };
+}
+
+/* ---------- Editor dos horários de visita ---------- */
+let rascunhoFaixas = [];
+function desenharEditorFaixas() {
+  const cont = $("horariosLinhas");
+  cont.textContent = "";
+  if (rascunhoFaixas.length === 0) cont.appendChild(el("p", "texto-livre vazio", "Nenhum horário. Toque em + Adicionar horário."));
+  rascunhoFaixas.forEach((f, i) => {
+    const box = el("div", "editor-faixa");
+    const linha = el("div", "linha");
+    const campoHora = (rotulo, chave) => {
+      const lb = el("label", null, rotulo);
+      const inp = el("input"); inp.type = "time"; inp.value = f[chave] || "";
+      inp.oninput = () => { f[chave] = inp.value; };
+      lb.appendChild(inp); return lb;
+    };
+    linha.append(campoHora("Início", "inicio"), campoHora("Fim", "fim"));
+    const lbMax = el("label", null, "Máx. de pessoas");
+    const sel = el("select");
+    for (let n = 1; n <= 10; n++) { const o = el("option", null, String(n)); o.value = String(n); sel.appendChild(o); }
+    sel.value = String(f.max || 2);
+    sel.onchange = () => { f.max = Number(sel.value); };
+    lbMax.appendChild(sel);
+    const rem = botao("btn perigo remover", "Remover");
+    rem.onclick = () => { rascunhoFaixas.splice(i, 1); desenharEditorFaixas(); };
+    const linha2 = el("div", "linha");
+    linha2.append(lbMax, rem);
+    box.append(linha, linha2);
+    cont.appendChild(box);
+  });
+}
+function ligarEditorHorarios() {
+  const fechar = () => { $("horariosVer").hidden = false; $("horariosEditar").hidden = true; $("btnAlterarHorarios").hidden = false; };
+  $("btnAlterarHorarios").onclick = () => {
+    // Copia as faixas atuais (o id de cada faixa é mantido)
+    rascunhoFaixas = faixasAtuais().map(f => ({ id: f.id, inicio: f.inicio, fim: f.fim, max: f.max }));
+    desenharEditorFaixas();
+    $("horariosVer").hidden = true; $("horariosEditar").hidden = false; $("btnAlterarHorarios").hidden = true;
+  };
+  $("btnAddFaixa").onclick = () => {
+    rascunhoFaixas.push({ id: novoId("f"), inicio: "", fim: "", max: 2 });
+    desenharEditorFaixas();
+    const inputs = $("horariosLinhas").querySelectorAll("input[type=time]");
+    if (inputs.length) inputs[inputs.length - 2].focus();
+  };
+  $("btnCancelarHorarios").onclick = fechar;
+  $("btnSalvarHorarios").onclick = async () => {
+    for (const f of rascunhoFaixas) {
+      if (!f.inicio || !f.fim) { toast("Preencha início e fim de todos os horários."); return; }
+      if (f.fim <= f.inicio) { toast("O fim precisa ser depois do início."); return; }
+    }
+    const faixas = rascunhoFaixas
+      .map(f => ({ id: f.id, inicio: f.inicio, fim: f.fim, max: Math.min(10, Math.max(1, Number(f.max) || 1)) }))
+      .sort((a, b) => a.inicio.localeCompare(b.inicio));
+    const b = $("btnSalvarHorarios"); b.disabled = true;
+    try { await api.salvarHorarios(faixas); fechar(); toast("Horários salvos."); }
+    catch { toast("Não foi possível salvar. Tente de novo."); }
+    finally { b.disabled = false; }
+  };
+}
+
+/* ==========================================================
+   MONTAGEM DOS CARTÕES DE TEXTO
+   ========================================================== */
+function montarCartoes() {
+  // "Como funcionam as visitas": todos leem; só a família edita
+  criarCartaoTexto($("visitasResumo"), {
+    titulo: "Como funcionam as visitas",
+    exemplo: "Ex.: até 2 pessoas por vez, levar documento com foto, entrada pela recepção B.",
+    ler: () => visitas.resumo, salvar: texto => api.salvarSecao("visitas", "resumo", texto),
+    textoInicial: textosAntigosVisitas,
+    editavel: ehFamilia(),
+    vazio: ehFamilia() ? undefined : "Em breve."
+  });
+  if (!ehFamilia()) return;
+  // Aba Cuidados: primeiro o texto já existente em config/cuidados
+  criarCartaoTexto($("painel-cuidados"), {
+    titulo: "Observações gerais",
+    exemplo: "Ex.: o que observar, recados para quem for cuidar",
+    ler: () => cuidados, salvar: texto => api.salvarCuidados(texto)
+  });
+  SECOES_CUIDADOS.forEach(s => criarCartaoTexto($("painel-cuidados"), {
+    ...s, ler: () => cuidadosSecoes[s.campo], salvar: texto => api.salvarSecao("cuidadosSecoes", s.campo, texto)
+  }));
+}
 
 /* ==========================================================
    INÍCIO
    ========================================================== */
-montarCartoes();
-mostrarAba(abaDoHash(), { gravarHash: false, animar: false });
-renderLocal();
-renderDias();
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("overlayVisita").hidden) fecharVisita();
+});
+ligarVisitas();
+if (ehFamilia()) {
+  montarFamilia();
+  montarCartoes();
+  mostrarAba(abaDoHash(), { gravarHash: false, animar: false });
+  renderLocal();
+  renderDias();
+} else {
+  // Modo público: só visitas, sem abas
+  montarCartoes();
+  ligarToquesNoTitulo();
+}
 renderHorarios();
 renderVisitas();
 iniciarArmazenamento();
+if (acabouDeLiberar) toast("Acesso da família liberado neste aparelho");
 </script>
 </body>
 </html>
